@@ -14,6 +14,10 @@ Eight print-ready A4 designs plus a plain, ATS-friendly Word file. Identical con
 | `Hagar_Mahmoud_CV_Design_H.pdf` | Name rail | اسم رأسي على الحافة اليسرى، بنفسجي، بانل تركيز أسفل |
 | `Hagar_Mahmoud_CV_Improved.docx` | Plain Word | Editable, ATS-safe, no photo |
 | `Hagar_Mahmoud_CV_3D.pdf` | 3D / layered cards | Floating white cards with blurred shadows on a soft gradient |
+| `Hagar_Mahmoud_CV_3D_I.pdf` | 3D extruded slab | Cards with real thickness + tilted backdrop sheet |
+| `Hagar_Mahmoud_CV_3D_J.pdf` | 3D glassmorphism | Frosted translucent panels over blurred colour blobs |
+| `Hagar_Mahmoud_CV_3D_K.pdf` | 3D neumorphism | Soft-UI cards embossed out of the background |
+| `CV_design_options_3d.html` | 3D gallery | The four 3D directions side by side |
 | `CV_design_options.html` | Gallery | All eight designs side by side |
 
 Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
@@ -45,7 +49,8 @@ pip install reportlab pypdfium2 pillow python-docx
 python3 build_pdf_cv.py         # Designs A + B
 python3 build_pdf_cv_extra.py   # Designs C + D
 python3 build_pdf_cv_more.py    # Designs E + F + G + H
-python3 build_pdf_cv_3d.py      # 3D layered-cards design
+python3 build_pdf_cv_3d.py       # 3D layered cards
+python3 build_pdf_cv_3d_more.py  # 3D: extruded / glass / soft-UI
 python3 build_cv.py             # Word version
 ```
 Content lives in the data blocks at the top of each build script — edit once there and re-run.
