@@ -44,7 +44,6 @@ CONTACT = [
     ('Giza, Egypt', 'loc'),
     ('+20 101 993 1627', 'tel'),
     ('eng.hagar4444@gmail.com', 'mail'),
-    ('linkedin.com/in/hagarmahmoud', 'in'),
 ]
 
 SUMMARY = (
@@ -444,7 +443,7 @@ def build_header(path):
 
     # ---- contact row ----
     cy = H - BAND - 9 * mm
-    items = ['Giza, Egypt', '+20 101 993 1627', 'eng.hagar4444@gmail.com', 'linkedin.com/in/hagarmahmoud']
+    items = ['Giza, Egypt', '+20 101 993 1627', 'eng.hagar4444@gmail.com']
     sep = '   |   '
     total = sum(pdfmetrics.stringWidth(i, 'LatoB', 8.4) for i in items) + pdfmetrics.stringWidth(sep, 'LatoB', 8.4) * (len(items) - 1)
     x = (W - total) / 2

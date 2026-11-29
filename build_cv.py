@@ -92,9 +92,7 @@ run(p, 'Regulatory Affairs & Registration Specialist  |  Agricultural Pesticides
 p = para(space_after=0, align=WD_ALIGN_PARAGRAPH.CENTER)
 run(p, 'Giza, Egypt   ·   +20 101 993 1627   ·   eng.hagar4444@gmail.com',
     size=9.5, color=GREY)
-p2 = para(space_after=2, align=WD_ALIGN_PARAGRAPH.CENTER)
-run(p2, 'linkedin.com/in/your-profile', size=9.5, color=GREY)
-bottom_border(p2, size=12)
+bottom_border(p, size=12)
 
 # ---------- summary ----------
 heading('Professional Summary')

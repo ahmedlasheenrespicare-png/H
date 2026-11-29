@@ -1,21 +1,25 @@
 # Hagar Mahmoud — CV
 
-Two ready-to-send PDF designs built from the same CV content.
+Four print-ready A4 designs plus a plain, ATS-friendly Word file. Same content in all of them.
 
-| File | Design |
-|---|---|
-| `Hagar_Mahmoud_CV_Design_A.pdf` | Deep-green left sidebar, circular photo, profile-led |
-| `Hagar_Mahmoud_CV_Design_B.pdf` | Light layout with a green header band and two-column profile |
+| File | Design | Look |
+|---|---|---|
+| `Hagar_Mahmoud_CV_Design_A.pdf` | Sidebar | Deep-green left rail, circular photo, "Registration Focus" cards |
+| `Hagar_Mahmoud_CV_Design_B.pdf` | Header band | Wide green header, profile + competencies in two columns |
+| `Hagar_Mahmoud_CV_Design_C.pdf` | Editorial | Cream paper, serif display name, classic frame, bronze accents |
+| `Hagar_Mahmoud_CV_Design_D.pdf` | Timeline | HM monogram, rounded-square photo, timeline rail with section nodes |
+| `Hagar_Mahmoud_CV_Improved.docx` | Plain Word | Editable, ATS-safe, no photo |
+| `CV_design_options.html` | Gallery | All four designs side by side for comparison |
 
-Also in the repo:
-- `Hagar_Mahmoud_CV_Improved.docx` — plain, ATS-friendly editable Word version.
-- `Hagar_Mahmoud_CV_preview.html` — browser preview of the Word version.
+Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
 
-## Rebuild the PDFs
+## Rebuild
 ```bash
-pip install reportlab pypdfium2 pillow
-python3 build_pdf_cv.py        # writes both Design A and Design B PDFs
+pip install reportlab pypdfium2 pillow python-docx
+python3 build_pdf_cv.py         # Designs A + B
+python3 build_pdf_cv_extra.py   # Designs C + D
+python3 build_cv.py             # Word version
 ```
-`assets/portrait.png` is the circular portrait, `assets/fonts/` holds Lato (SIL OFL).
-Edit the content blocks at the top of `build_pdf_cv.py` (SUMMARY, COMPETENCIES,
-EXPERIENCE, EDUCATION, LANGUAGES) and re-run.
+Content lives in the data blocks at the top of each build script — edit once there and re-run.
+Fonts in `assets/fonts/` are Lato, Playfair Display and Cormorant Garamond (all SIL OFL).
+`assets/portrait.png` is the circular crop of the supplied photo.
