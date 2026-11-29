@@ -17,6 +17,27 @@ Eight print-ready A4 designs plus a plain, ATS-friendly Word file. Identical con
 
 Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
 
+
+## Arabic versions (RTL)
+
+The same eight designs and the Word file exist in Arabic, right-to-left, with the
+same content and no LinkedIn line:
+
+| File | Design |
+|---|---|
+| `Hagar_Mahmoud_CV_AR_A.pdf` … `Hagar_Mahmoud_CV_AR_H.pdf` | A–H mirror layouts |
+| `Hagar_Mahmoud_CV_AR.docx` | Plain Arabic Word file (editable, ATS-safe) |
+| `CV_design_options_ar.html` | Gallery of the eight Arabic designs |
+
+Rebuild:
+```bash
+pip install arabic-reshaper python-bidi
+python3 build_pdf_cv_ar.py
+```
+Arabic text is shaped with `arabic-reshaper` + `python-bidi` and drawn with
+Noto Sans Arabic (body) and Lato (Latin words such as the email and "Excel").
+`assets/fonts_ar/` holds those fonts.
+
 ## Rebuild
 ```bash
 pip install reportlab pypdfium2 pillow python-docx
