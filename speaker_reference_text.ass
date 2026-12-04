@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Small,Amiri,150,&H00F4F5F4,&H00FFFFFF,&H60000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,1,5,0,0,0,1
+Style: Key,Amiri,230,&H00D9C000,&H00FFFFFF,&H80000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,2,5,0,0,0,1
+Style: End,Amiri,145,&H00F4F5F4,&H00FFFFFF,&H60000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,1,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.03,0:00:02.00,Small,,0,0,0,,{\pos(1450,370)\fad(130,90)\fscx115\t(0,300,\fscx100)}الصوت
+Dialogue: 0,0:00:00.40,0:00:02.00,Key,,0,0,0,,{\pos(1450,510)\fad(120,90)\fscx120\t(0,300,\fscx100)}بيفــرق
+Dialogue: 0,0:00:00.95,0:00:02.00,End,,0,0,0,,{\pos(1450,660)\fad(150,90)}في كل لحظة
+Dialogue: 0,0:00:02.02,0:00:03.35,Small,,0,0,0,,{\pos(1450,370)\fad(130,90)}كل كلمة
+Dialogue: 0,0:00:02.38,0:00:03.35,Key,,0,0,0,,{\pos(1450,510)\fad(100,90)\fscx110\t(0,250,\fscx100)}بتطمنك
+Dialogue: 0,0:00:03.37,0:00:05.00,Small,,0,0,0,,{\pos(1450,370)\fad(100,90)}كل تفصيلة
+Dialogue: 0,0:00:03.68,0:00:05.00,Key,,0,0,0,,{\pos(1450,510)\fad(100,90)\fscx110\t(0,260,\fscx100)}تستاهل
+Dialogue: 0,0:00:04.17,0:00:05.00,End,,0,0,0,,{\pos(1450,660)\fad(100,90)}تسمعها
+Dialogue: 0,0:00:05.02,0:00:06.45,Small,,0,0,0,,{\pos(1450,370)\fad(100,90)}في
+Dialogue: 0,0:00:05.25,0:00:06.45,Key,,0,0,0,,{\pos(1450,510)\fad(100,90)\fscx110\t(0,250,\fscx100)}سيلا تون
+Dialogue: 0,0:00:05.75,0:00:06.45,End,,0,0,0,,{\pos(1450,660)\fad(100,90)}بنقدم
+Dialogue: 0,0:00:06.47,0:00:08.00,Small,,0,0,0,,{\pos(1450,370)\fad(100,90)}حلول
+Dialogue: 0,0:00:06.73,0:00:08.00,Key,,0,0,0,,{\pos(1450,510)\fad(100,90)\fscx110\t(0,250,\fscx100)}سمعية
+Dialogue: 0,0:00:07.25,0:00:08.00,End,,0,0,0,,{\pos(1450,660)\fad(100,90)}متنوعة
+Dialogue: 0,0:00:08.02,0:00:10.00,Small,,0,0,0,,{\pos(1450,370)\fad(100,90)}قريب من
+Dialogue: 0,0:00:08.40,0:00:10.00,Key,,0,0,0,,{\pos(1450,510)\fad(100,90)\fscx110\t(0,250,\fscx100)}الأصوات
+Dialogue: 0,0:00:08.95,0:00:10.00,End,,0,0,0,,{\pos(1450,660)\fad(100,90)}اللي تهمك
