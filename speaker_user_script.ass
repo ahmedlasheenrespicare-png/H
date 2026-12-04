@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Small,Amiri,145,&H00F4F5F4,&H00FFFFFF,&H60000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,1,5,0,0,0,1
+Style: Key,Amiri,220,&H00D9C000,&H00FFFFFF,&H80000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,2,5,0,0,0,1
+Style: End,Amiri,128,&H00F4F5F4,&H00FFFFFF,&H60000B10,&H80000000,-1,0,0,0,100,100,0,0,1,1,1,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.05,0:00:02.00,Small,,0,0,0,,{\pos(1450,370)\fad(100,80)}الصوت
+Dialogue: 0,0:00:00.38,0:00:02.00,Key,,0,0,0,,{\pos(1450,510)\fad(100,80)\fscx110\t(0,260,\fscx100)}بيفــرق
+Dialogue: 0,0:00:00.95,0:00:02.00,End,,0,0,0,,{\pos(1450,660)\fad(100,80)}في كل لحظة
+Dialogue: 0,0:00:02.00,0:00:02.98,Small,,0,0,0,,{\pos(1450,370)\fad(80,70)}من ضحكة
+Dialogue: 0,0:00:02.27,0:00:02.98,Key,,0,0,0,,{\pos(1450,510)\fad(80,70)}بتحبها
+Dialogue: 0,0:00:02.98,0:00:04.00,Small,,0,0,0,,{\pos(1450,370)\fad(80,70)}لكلمة
+Dialogue: 0,0:00:03.22,0:00:04.00,Key,,0,0,0,,{\pos(1450,510)\fad(80,70)}بتطمنك
+Dialogue: 0,0:00:04.00,0:00:05.00,Small,,0,0,0,,{\pos(1450,370)\fad(80,70)}كل تفصيلة
+Dialogue: 0,0:00:04.20,0:00:05.00,Key,,0,0,0,,{\pos(1450,510)\fad(80,70)}تســتاهل
+Dialogue: 0,0:00:04.52,0:00:05.00,End,,0,0,0,,{\pos(1450,660)\fad(80,70)}تسمعها
+Dialogue: 0,0:00:05.00,0:00:06.12,Small,,0,0,0,,{\pos(1450,370)\fad(80,70)}في
+Dialogue: 0,0:00:05.17,0:00:06.12,Key,,0,0,0,,{\pos(1450,510)\fad(80,70)}سيلا تون
+Dialogue: 0,0:00:05.65,0:00:06.12,End,,0,0,0,,{\pos(1450,660)\fad(80,70)}بنقدم
+Dialogue: 0,0:00:06.12,0:00:08.00,Small,,0,0,0,,{\pos(1450,350)\fad(80,70)}حلول سمعية متنوعة
+Dialogue: 0,0:00:06.70,0:00:08.00,Key,,0,0,0,,{\pos(1450,500)\fad(80,70)}وصيانة
+Dialogue: 0,0:00:07.15,0:00:08.00,End,,0,0,0,,{\pos(1450,650)\fad(80,70)}وبرمجة للسماعات
+Dialogue: 0,0:00:08.00,0:00:10.00,Small,,0,0,0,,{\pos(1450,370)\fad(80,70)}عشان تفضل قريب من
+Dialogue: 0,0:00:08.40,0:00:10.00,Key,,0,0,0,,{\pos(1450,510)\fad(80,70)}الأصوات
+Dialogue: 0,0:00:08.95,0:00:10.00,End,,0,0,0,,{\pos(1450,660)\fad(80,70)}اللي تهمك
