@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Caption,Cairo,68,&H00FFFFFF,&H0000D1D6,&HDF111416,&H9C111416,-1,0,0,0,100,100,0,0,3,18,0,2,125,125,70,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:02.00,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}الصوت بيفرق في كل لحظة
+Dialogue: 0,0:00:02.00,0:00:03.35,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry-12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}كل كلمة بتطمنك
+Dialogue: 0,0:00:03.35,0:00:05.00,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}كل تفصيلة تستاهل تسمعها
+Dialogue: 0,0:00:05.00,0:00:06.45,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry-12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}في سيلا تون بنقدم
+Dialogue: 0,0:00:06.45,0:00:08.00,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}حلول سمعية متنوعة
+Dialogue: 0,0:00:08.00,0:00:10.00,Caption,,0,0,0,,{\fad(110,80)\move(960,1015,960,985,0,240)\fscx110\fscy92\fry-12\t(0,280,\fscx100\fscy100\fry0)\t(350,500,\1c&HC4B500&)\t(850,1050,\1c&HFFFFFF&)}عشان تفضل قريب من الأصوات اللي تهمك
