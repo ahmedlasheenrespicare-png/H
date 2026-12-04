@@ -1,0 +1,91 @@
+"""Render one continuous illustrated canvas through a moving vertical camera."""
+import math,subprocess
+import cv2, numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import imageio_ffmpeg,arabic_reshaper
+from bidi.algorithm import get_display
+W,H=3400,8500
+# A single, vertically continuous dark teal canvas.
+y=np.linspace(0,1,H,dtype=np.float32)[:,None]; x=np.linspace(0,1,W,dtype=np.float32)[None,:]
+bg=np.empty((H,W,3),np.uint8)
+bg[:,:,0]=np.clip(5+6*np.sin(y*18)+3*x,0,255);bg[:,:,1]=np.clip(19+10*(1-x)+5*np.sin(y*12),0,255);bg[:,:,2]=np.clip(32+9*x+5*np.sin(y*14),0,255)
+canvas=Image.fromarray(bg,'RGB').convert('RGBA');d=ImageDraw.Draw(canvas)
+centers=[(650,1100),(2600,1100),(2600,2800),(700,2800),(700,4500),(2600,4500),(2600,6200),(700,7200)]
+reshaper=arabic_reshaper.ArabicReshaper(configuration={'use_unshaped_instead_of_isolated':True})
+def ar(t):return get_display(reshaper.reshape(t))
+f1=ImageFont.truetype('fonts/Amiri-Bold.ttf',95);f2=ImageFont.truetype('fonts/Amiri-Bold.ttf',145);f3=ImageFont.truetype('fonts/Amiri-Bold.ttf',75)
+scenes=[('الصوت','بيفرق','في كل لحظة'),('من ضحكة','بتحبها',''),('لكلمة','بتطمنك',''),('كل تفصيلة','تستاهل','تسمعها'),('في','سيلا تون','بنقدم'),('حلول سمعية متنوعة','وصيانة','وبرمجة للسماعات'),('عشان تفضل قريب من','الأصوات','اللي تهمك')]
+# Each typographic group and icon is a distinct animated layer.
+layers=[]
+for i,((cx,cy),(top,key,bottom)) in enumerate(zip(centers,scenes)):
+ text=Image.new('RGBA',(900,800));d=ImageDraw.Draw(text)
+ d.text((450,165),ar(top),font=f3 if len(top)>17 else f1,fill=(245,248,244,255),anchor='mm',stroke_width=1)
+ if bottom:d.text((450,450),ar(bottom),font=f3,fill=(241,245,241,255),anchor='mm')
+ # Stretch the rendered word horizontally only, leaving its height intact.
+ visual=ar(key);bounds=f2.getbbox(visual);tw=bounds[2]-bounds[0];th=bounds[3]-bounds[1]
+ word=Image.new('RGBA',(tw+12,th+12));ImageDraw.Draw(word).text((6-bounds[0],6-bounds[1]),visual,font=f2,fill=(45,210,205,255))
+ word=word.resize((990,word.height),Image.Resampling.LANCZOS)
+ keyword=Image.new('RGBA',(1050,800));keyword.alpha_composite(word,((1050-word.width)//2,305-word.height//2))
+ icon_layer=Image.new('RGBA',(900,800));icon=Image.open('/tmp/reel_icons/%d.png'%i).convert('RGBA');icon.thumbnail((270,270),Image.Resampling.LANCZOS)
+ # Alternating left/right placement leaves space around the text.
+ ix=260 if i%2 else 640
+ glow=Image.new('RGBA',(350,350));gd=ImageDraw.Draw(glow);gd.ellipse((80,80,270,270),fill=(31,180,176,100));glow=glow.filter(ImageFilter.GaussianBlur(40))
+ icon_layer.alpha_composite(glow,(ix-175,475));icon_layer.alpha_composite(icon,(ix-icon.width//2,510))
+ layers.append([np.array(keyword),np.array(text),np.array(icon_layer)])
+logo=Image.open('deliverables/logo_clean_transparent.png').convert('RGBA');logo.thumbnail((430,430),Image.Resampling.LANCZOS)
+closing=Image.new('RGBA',(900,800));closing.alpha_composite(logo,((900-logo.width)//2,(800-logo.height)//2));layers.append([np.array(closing)])
+blurred=[[cv2.GaussianBlur(c,(0,0),9) for c in group] for group in layers]
+canvas=canvas.convert('RGB');arr=np.asarray(canvas)
+# Hold at each stop, then smoothly travel, with no cuts or resets.
+times=[0,3.656,5.447,7.312,9.14,11.187,14.624,17.4]
+def ease(t):t=max(0,min(1,t));return t*t*(3-2*t)
+def camera(t):
+ for i in range(len(times)-1):
+  if t<times[i+1]:
+   dur=min(.75,(times[i+1]-times[i])*.38);p=ease((t-(times[i+1]-dur))/dur)
+   return tuple(centers[i][k]*(1-p)+centers[i+1][k]*p for k in range(2))
+ return centers[-1]
+ff=imageio_ffmpeg.get_ffmpeg_exe();cmd=[ff,'-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','24','-i','pipe:0','-i','/tmp/arena-coding-uploads/mDDVycR652OlYc0djh5qkf-TZx9PVMw_forhQdkKogI.mp3.txt','-map','0:v','-map','1:a','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-t','18.28','-movflags','+faststart','sound_journey_wide_text.mp4']
+p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+try:
+ for i in range(439):
+  t=i/24;cx,cy=camera(t); zoom=(1.0+.045*math.sin(t*.5))*(1-.12*ease((t-16.9)/.8)); vw=1080/zoom; vh=1920/zoom
+  x0=max(0,min(W-vw,cx-vw/2));y0=max(0,min(H-vh,cy-vh/2))
+  frame=cv2.resize(arr[int(y0):int(y0+vh),int(x0):int(x0+vw)],(720,1280),interpolation=cv2.INTER_AREA).astype(np.float32)
+  # Focus follows the same smooth travel as the camera.
+  weights=[0.0]*len(centers)
+  idx=max(j for j,v in enumerate(times) if v<=t)
+  if idx<len(times)-1:
+   dur=min(.75,(times[idx+1]-times[idx])*.38); progress=ease((t-(times[idx+1]-dur))/dur)
+   weights[idx]=1-progress; weights[idx+1]=progress
+  else: weights[-1]=1
+  # First active panel enters rather than appearing at full scale on frame one.
+  if t<.4:weights[0]*=ease(t/.4)
+  # Fine wave rings sit behind the final logo and settle as the camera pulls out.
+  if t>16.8:
+   center=(int((centers[-1][0]-x0)*720/vw),int((centers[-1][1]-y0)*1280/vh))
+   temp=frame.copy()
+   for n in range(3):
+    r=int(80+(t-16.8)*125+n*65)
+    cv2.ellipse(temp,center,(r,int(r*.30)),0,0,360,(35,155,155),2,cv2.LINE_AA)
+   frame=cv2.addWeighted(temp,.18*min(1,(t-16.8)*2),frame,1-.18*min(1,(t-16.8)*2),0)
+  for j,((px,py),weight) in enumerate(zip(centers,weights)):
+   if abs(px-cx)>1750 or abs(py-cy)>1700:continue
+   for k,source_sharp in enumerate(layers[j]):
+    # The keyword arrives first, supporting text follows, then the icon.
+    entry=ease((t-(times[j]-.45+k*.15))/.35) if weight>0 else 0
+    emphasis=weight*entry; scale=.66+.34*weight
+    source=cv2.addWeighted(source_sharp,weight,blurred[j][k],1-weight,0)
+    iw=max(1,int(source.shape[1]*scale*720/vw));ih=max(1,int(source.shape[0]*scale*1280/vh))
+    layer=cv2.resize(source,(iw,ih),interpolation=cv2.INTER_AREA)
+    drift=math.sin(t*.7+j)*4*(k+1)
+    lx=int((px-x0)*720/vw-iw/2+drift);ly=int((py-y0)*1280/vh-ih/2+(1-weight)*20+(1-entry)*35)
+    left=max(0,lx);top=max(0,ly);right=min(720,lx+iw);bottom=min(1280,ly+ih)
+    if left>=right or top>=bottom:continue
+    cut=layer[top-ly:bottom-ly,left-lx:right-lx].astype(np.float32)
+    alpha=cut[:,:,3:4]/255*(.35*(1-weight)+emphasis)
+    alpha=np.clip(alpha,0,1)
+    frame[top:bottom,left:right]=cut[:,:,:3]*alpha+frame[top:bottom,left:right]*(1-alpha)
+  p.stdin.write(np.clip(frame,0,255).astype(np.uint8).tobytes())
+finally:p.stdin.close()
+if p.wait():raise RuntimeError('render failed')
