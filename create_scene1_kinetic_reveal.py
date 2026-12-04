@@ -1,0 +1,85 @@
+"""Three-second, typography-preserving, animated kashida reveal."""
+import math,subprocess
+import cv2,numpy as np,imageio_ffmpeg
+W,H,FPS=720,1280,60
+src=cv2.imread('scene1_existing.png'); assert src is not None
+# Pick only pixels belonging to the original rendered glyphs.
+def extract(rect):
+ x0,y0,x1,y1=rect;crop=src[y0:y1,x0:x1];v=np.max(crop,axis=2).astype('float32')
+ alpha=np.clip((v-45)/110,0,1);alpha[v<60]=0
+ return (x0,y0,crop.copy(),alpha)
+parts={
+ 'top':extract((355,445,558,516)), 'dash':extract((125,457,220,493)),
+ 'key':extract((35,516,690,636)),
+ 'fee':extract((320,644,410,711)), 'kol':extract((240,644,319,711)), 'lahza':extract((120,644,239,711)),
+}
+# Only the letters are inpainted; their original pixels are used in the overlays.
+inpaint=np.zeros((H,W),np.uint8)
+for x,y,img,a in parts.values():
+ h,w=a.shape;inpaint[y:y+h,x:x+w]=np.maximum(inpaint[y:y+h,x:x+w],(a>.08).astype('uint8')*255)
+inpaint=cv2.dilate(inpaint,np.ones((3,3),np.uint8));cv2.rectangle(inpaint,(408,700),(560,884),255,-1)
+background=cv2.inpaint(src,inpaint,9,cv2.INPAINT_TELEA)
+# Original-style white ceramic ear without baked-in wave arcs.
+ear=cv2.resize(cv2.imread('assets/ear_no_arcs.png'),(512,512));m=np.zeros((512,512),np.uint8);cv2.grabCut(ear,m,(25,25,462,462),None,None,6,cv2.GC_INIT_WITH_RECT)
+a=np.where((m==1)|(m==3),255,0).astype('uint8');cnt,labels,stats,_=cv2.connectedComponentsWithStats(a,8);a=np.where(labels==1+np.argmax(stats[1:,cv2.CC_STAT_AREA]),255,0).astype('uint8');a=cv2.GaussianBlur(a,(3,3),0)
+x,y,w,h=cv2.boundingRect(cv2.findNonZero(a));ear=cv2.resize(ear[y:y+h,x:x+w],(100,145));ear_a=cv2.resize(a[y:y+h,x:x+w],(100,145)).astype('float32')/255
+cx,cy=477,783; yy,xx=np.ogrid[:H,:W];dist=np.sqrt((xx-cx)**2+(yy-cy)**2).astype('float32');rmax=dist.max()+80
+ff=imageio_ffmpeg.get_ffmpeg_exe();p=subprocess.Popen([ff,'-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r',str(FPS),'-i','pipe:0','-i','sound_journey_cartoon.mp4','-map','0:v','-map','1:a','-t','3','-vf','scale=2160:3840:flags=lanczos','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','scene1_kinetic_reveal_4k.mp4'],stdin=subprocess.PIPE)
+def ease(t):
+ t=max(0.,min(1.,t));return t*t*(3-2*t)
+def put(dst,img,a,x,y,opacity=1):
+ x=int(x);y=int(y);h,w=a.shape;x0=max(0,x);y0=max(0,y);x1=min(W,x+w);y1=min(H,y+h)
+ if x0>=x1 or y0>=y1:return
+ aa=a[y0-y:y1-y,x0-x:x1-x,None]*opacity;dest=dst[y0:y1,x0:x1];dest[:]=dest*(1-aa)+img[y0-y:y1-y,x0-x:x1-x]*aa
+
+def draw_ear(dst,t):
+ scale=1 if t<.8 else (1+.19*ease((t-.8)/.1) if t<.9 else 1.19-.19*ease((t-.9)/.3))
+ ew,eh=round(100*scale),round(145*scale);put(dst,cv2.resize(ear,(ew,eh)),cv2.resize(ear_a,(ew,eh)),cx-ew//2,cy-eh//2)
+def original_text(dst):
+ for x,y,im,a in parts.values():put(dst,im,a,x,y)
+def active_text(dst,t):
+ x,y,im,a=parts['top'];v=ease((t-.82)/.26)
+ if v>0:put(dst,im,a,x,y+round((1-v)*-20),v)
+ # Dash is drawn right-to-left, synchronized to the kashida.
+ v=ease((t-1.1)/.5);x,y,im,a=parts['dash'];iw=round(im.shape[1]*v)
+ if iw>0:put(dst,im[:,-iw:],a[:,-iw:],x+im.shape[1]-iw,y)
+ # Extend only the straight joining stroke; its adjoining glyphs keep original proportions.
+ v=ease((t-1.1)/.5);x,y,im,a=parts['key'];remove=round(250*(1-v));cut=225
+ if v>0:
+  left=np.concatenate((im[:,:cut],im[:,cut+remove:]),axis=1);ma=np.concatenate((a[:,:cut],a[:,cut+remove:]),axis=1)
+  put(dst,left,ma,x+remove,y,v)
+  # A moving bright sheen is restricted to cyan glyph pixels.
+  if t>1.35:
+   patch=dst[y:y+im.shape[0],x:x+im.shape[1]]; beam=np.exp(-((np.arange(im.shape[1])-(t-1.35)*350)/45)**2)[None,:,None]
+   patch+=beam*a[:,:,None]*np.array([38,40,28],np.float32)
+ for j,name in enumerate(('fee','kol','lahza')):
+  x,y,im,a=parts[name];v=ease((t-1.6-j*.13)/.25)
+  if v>0:
+   # The crop boundary remains fixed while each word slides upward into it.
+   offset=round(22*(1-v));aa=a.copy();aa[aa.shape[0]-offset:]=0 if offset else aa[aa.shape[0]:]
+   put(dst,im,aa,x,y+offset,v)
+try:
+ for n in range(FPS*3):
+  t=n/FPS;clean=background.astype('float32').copy();draw_ear(clean,t);active_text(clean,t)
+  old=background.astype('float32').copy();draw_ear(old,0);original_text(old)
+  gray=cv2.cvtColor(np.clip(old,0,255).astype('uint8'),cv2.COLOR_BGR2GRAY);gray=cv2.GaussianBlur(gray,(0,0),2.8)
+  gray=cv2.cvtColor(gray,cv2.COLOR_GRAY2BGR).astype('float32')*.75+60
+  rng=np.random.default_rng(min(n,47)*83+4)
+  for _ in range(8):
+   y0=int(rng.integers(440,705));h=int(rng.integers(2,13));gray[y0:y0+h]=np.roll(gray[y0:y0+h],int(rng.integers(-45,46)),axis=1)
+  gray+=rng.normal(0,5,(H,W,1)).astype('float32');gray[::4]*=.86
+  if t<.8:frame=gray
+  else:
+   progress=ease((t-.8)/.8);radius=progress*rmax;reveal=np.clip((radius-dist)/22+.5,0,1)[:,:,None]
+   frame=gray*(1-reveal)+clean*reveal
+   flash=math.exp(-(t-.8)*8)*np.exp(-(dist**2)/(2*85**2));delta=np.abs(dist-radius);fade=math.sin(math.pi*progress)**.7 if progress<1 else 0
+   frame+=flash[:,:,None]*np.array([110,90,5],np.float32)+np.exp(-delta/18)[:,:,None]*fade*np.array([45,58,10],np.float32)+np.exp(-(delta/3)**2)[:,:,None]*fade*np.array([165,145,25],np.float32)
+   if t>=1.6:
+    overlay=np.zeros((H,W,3),np.uint8)
+    for k in range(3):
+     intensity=int(125+90*(.5+.5*math.sin((t-1.6)*5-k*.8)));cv2.ellipse(overlay,(cx+17,cy),(55+18*k,68+14*k),0,-45,45,(intensity,intensity,0),2,cv2.LINE_AA)
+    frame+=overlay.astype('float32')*min(1,(t-1.6)*4)
+  zoom=1+.012*min(1,t/2.6);cw=int(W/zoom);ch=int(H/zoom);x0=(W-cw)//2;y0=(H-ch)//2
+  p.stdin.write(cv2.resize(np.clip(frame,0,255).astype('uint8')[y0:y0+ch,x0:x0+cw],(W,H)).tobytes())
+finally:p.stdin.close()
+if p.wait():raise RuntimeError('FFmpeg failed')
