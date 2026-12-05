@@ -79,4 +79,4 @@ with tempfile.TemporaryDirectory(prefix='portrait_orbit_') as td:
  finally:
   enc.stdin.close();raw.stdout.close();raw.wait()
  if enc.wait():raise RuntimeError('Video encoding failed')
- subprocess.run([ff,'-y','-loglevel','error','-i',silent,'-i',src,'-map','0:v:0','-map','1:a?','-c:v','copy','-c:a','copy','-movflags','+faststart','-shortest',out],check=True)
+ subprocess.run([ff,'-y','-loglevel','error','-i',silent,'-i',src,'-map','0:v:0','-map','1:a?','-c:v','copy','-c:a','copy','-movflags','+faststart',out],check=True)
