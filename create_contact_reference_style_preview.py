@@ -10,7 +10,7 @@ def B(vals):return tuple(round(v*S) for v in vals)
 def P(pts):return [(round(x*S),round(y*S)) for x,y in pts]
 # A single continuous, cut-corner silhouette, kept translucent and blurred.
 poly=[(94,629),(430,629),(463,621),(492,600),(511,594),(1242,594),(1258,605),(1258,686),(1248,697),(480,697),(445,705),(94,705)]
-mask=Image.new('L',(W*S,H*S));ImageDraw.Draw(mask).polygon(P(poly),fill=255);mask=mask.resize((W,H),Image.Resampling.LANCZOS)
+mask=Image.new('L',(W*S,H*S));ImageDraw.Draw(mask).polygon(P(poly),fill=255);mask=mask.resize((W,H),Image.Resampling.LANCZOS);mask.save('assets/contact_strip_mask.png')
 blur=frame.filter(ImageFilter.GaussianBlur(22));tint=Image.new('RGBA',(W,H),(42,125,122,255));glass=Image.blend(blur,tint,.25);frame=Image.composite(glass,frame,mask)
 layer=Image.new('RGBA',(W*S,H*S));d=ImageDraw.Draw(layer)
 # Slim, glowing aqua borders around the main angular form.
@@ -33,4 +33,4 @@ d.line(P([(1211,642),(1225,663),(1239,642)]),fill=(134,253,243,255),width=2*S,jo
 fp='fonts/Cairo-Variable.ttf';phone=ImageFont.truetype(fp,32*S);phone.set_variation_by_name('Bold');s='+20 10 04960009';bb=d.textbbox((0,0),s,font=phone,stroke_width=S);y=round(666*S-(bb[1]+bb[3])/2);d.text((119*S,y),s,font=phone,fill='white',stroke_width=S,stroke_fill=(0,35,34,150))
 r=arabic_reshaper.ArabicReshaper(configuration={'use_unshaped_instead_of_isolated':True});s=get_display(r.reshape('فروعنا: القاهرة - الإسماعيلية - السويس - العريش - الشرقية'))
 f=ImageFont.truetype(fp,24*S);f.set_variation_by_name('Bold');bb=d.textbbox((0,0),s,font=f,stroke_width=S);width=bb[2]-bb[0];x=round((500+700/2)*S-(bb[0]+bb[2])/2);y=round(647*S-(bb[1]+bb[3])/2);d.text((x,y),s,font=f,fill='white',stroke_width=S,stroke_fill=(0,40,36,170))
-layer=layer.resize((W,H),Image.Resampling.LANCZOS);Image.alpha_composite(frame,layer).convert('RGB').save('contact_reference_style_preview.png')
+layer=layer.resize((W,H),Image.Resampling.LANCZOS);layer.save('assets/contact_strip_foreground.png');Image.alpha_composite(frame,layer).convert('RGB').save('contact_reference_style_preview.png')
