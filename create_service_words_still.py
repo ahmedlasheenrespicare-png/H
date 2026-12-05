@@ -24,4 +24,4 @@ for x,yy in [(44,643),(55,652),(66,640)]:
 font=ImageFont.truetype('fonts/Cairo-Variable.ttf',43*S);font.set_variation_by_name('Black');r=arabic_reshaper.ArabicReshaper(configuration={'use_unshaped_instead_of_isolated':True})
 for text,x,y in [('صيانة',103,534),('برمجة',103,630)]:
  visual=get_display(r.reshape(text));d.text((x*S,y*S),visual,font=font,fill=(250,252,247,255),stroke_width=2*S,stroke_fill=(22,55,50,180))
-layer=layer.resize((1280,720),Image.Resampling.LANCZOS);Image.alpha_composite(frame,layer).convert('RGB').save('maintenance_programming_text_preview.png')
+layer=layer.resize((1280,720),Image.Resampling.LANCZOS);layer.crop((15,520,230,605)).save('assets/service_maintenance_label.png');layer.crop((15,615,230,707)).save('assets/service_programming_label.png');Image.alpha_composite(frame,layer).convert('RGB').save('maintenance_programming_text_preview.png')
