@@ -373,7 +373,7 @@ def build_D1(path):
     y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=2.2 * mm)
     c.setFont('LatoR', 9.0)
     c.setFillColor(BODY)
-    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   ' + '  ·  '.join(INTERESTS))
+    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   Military service — completed (Egypt)')
     finish(c, y, path, 'D1')
 
 
@@ -437,7 +437,11 @@ def build_D2(path):
     y -= 2.4 * mm
 
     y = rail_label(y, 'INTERESTS')
-    rail_line(y, '  ·  '.join(INTERESTS), 8.2, lead=3.9 * mm)
+    y = rail_line(y, '  ·  '.join(INTERESTS), 8.2, lead=3.9 * mm)
+    y -= 2.4 * mm
+
+    y = rail_label(y, 'MILITARY SERVICE')
+    rail_line(y, 'Egyptian Armed Forces — completed one year', 8.0, lead=3.7 * mm)
 
     # ---- main column
     x = RAIL + 12 * mm
@@ -559,7 +563,7 @@ def build_D3(path):
     y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=1.9 * mm)
     c.setFont('LatoR', 9.0)
     c.setFillColor(BODY)
-    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   ' + '  ·  '.join(INTERESTS))
+    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   Military service — completed (Egypt)')
     finish(c, y, path, 'D3')
 
 
@@ -639,7 +643,7 @@ def build_D4(path):
     y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=2.2 * mm)
     c.setFont('LatoR', 9.0)
     c.setFillColor(BODY)
-    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   ' + '  ·  '.join(INTERESTS))
+    c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   Military service — completed (Egypt)')
     finish(c, y, path, 'D4')
 
 
@@ -689,7 +693,7 @@ def build_D5(path):
     gutter_x = M + GUT - 3 * mm
 
     y = H - BH - 8.5 * mm
-    y = body_text(c, M, y, CW, SUMMARY, size=8.4, lead=3.9 * mm, after=0.1 * mm)
+    y = body_text(c, M, y, CW, SUMMARY, size=8.2, lead=3.8 * mm, after=0.0 * mm)
 
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.6 * mm)
     for i, job in enumerate(EXPERIENCE):
@@ -709,12 +713,12 @@ def build_D5(path):
             c.setFillColor(MUTE)
             c.drawRightString(x + wid, y, job['place'])
         y -= 3.6 * mm
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.3, lead=3.85 * mm, gap=0.6 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=8.2, lead=3.75 * mm, gap=0.5 * mm)
         c.setStrokeColor(HAIR)
         c.setLineWidth(0.6)
         c.line(gutter_x, start + 1.8 * mm, gutter_x, y + 1.4 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=2.8 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=2.4 * mm)
     for title, where, when in TRAINING:
         tracked(c, M, y, when.upper(), 'LatoBd', 7.5, RUST, 1.0)
         c.setFont('LatoR', 9.2)
@@ -723,19 +727,25 @@ def build_D5(path):
         c.setFont('LatoR', 8.3)
         c.setFillColor(MUTE)
         c.drawRightString(x + wid, y, where)
-        y -= 5.4 * mm
+        y -= 5.0 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.1 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.9 * mm)
     y = skills_two_col(c, M, y, CW, size=8.3, lead=4.0 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=1.9 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=1.7 * mm)
     tracked(c, M, y, EDU[3], 'LatoBd', 7.5, RUST, 1.0)
     c.setFont('LatoR', 9.3)
     c.setFillColor(INK)
     c.drawString(x, y, "%s — %s, %s" % (EDU[0], EDU[1], EDU[2]))
-    y -= 5.6 * mm
+    y -= 4.8 * mm
 
-    y = sect(c, M, y, 'INTERESTS', CW, before=2.4 * mm)
+    y = sect(c, M, y, 'MILITARY SERVICE', CW, before=2.2 * mm)
+    c.setFont('LatoR', 8.5)
+    c.setFillColor(BODY)
+    c.drawString(M, y, 'Egyptian Armed Forces — one year of service completed')
+    y -= 4.6 * mm
+
+    y = sect(c, M, y, 'INTERESTS', CW, before=2.0 * mm)
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, '  ·  '.join(INTERESTS))

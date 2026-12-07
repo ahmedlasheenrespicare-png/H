@@ -111,7 +111,7 @@ def build(path):
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=8.4, lead=3.9 * mm, after=0.0 * mm)
+    line(C.SUMMARY, size=8.2, lead=3.8 * mm, after=0.0 * mm)
 
     # ---------- experience ----------
     label('EXPERIENCE', gap_before=2.2 * mm)
@@ -127,12 +127,12 @@ def build(path):
         t.textOut(date)
         c.drawText(t)
         c.restoreState()
-        y -= 4.0 * mm
+        y -= 3.9 * mm
 
-        c.setFont('B', 10.5)
+        c.setFont('B', 10.3)
         c.setFillColor(INK)
         c.drawString(ML, y, role)
-        y -= 4.1 * mm
+        y -= 3.9 * mm
 
         c.setFont('R', 9.0)
         c.setFillColor(BODY)
@@ -140,16 +140,16 @@ def build(path):
         c.setFont('R', 8.3)
         c.setFillColor(MUTE)
         c.drawRightString(ML + CW, y, place)
-        y -= 3.95 * mm
+        y -= 3.8 * mm
 
         for b in bullets:
-            lines = wrap(b, 'R', 8.4, CW - 4.2 * mm)
-            c.setFont('R', 8.4)
+            lines = wrap(b, 'R', 8.2, CW - 4.0 * mm)
+            c.setFont('R', 8.2)
             c.setFillColor(BODY)
             c.drawString(ML, y, '•')
             for k, ln in enumerate(lines):
-                c.drawString(ML + 4.2 * mm, y - k * 3.8 * mm, ln)
-            y -= len(lines) * 3.8 * mm + 0.7 * mm
+                c.drawString(ML + 4.0 * mm, y - k * 3.65 * mm, ln)
+            y -= len(lines) * 3.65 * mm + 0.55 * mm
 
     # ---------- training ----------
     label('TRAINING', gap_before=2.0 * mm)
@@ -175,16 +175,16 @@ def build(path):
         c.drawString(ML, y, '•  ' + C.SKILLS[row])
         if row + half < len(C.SKILLS):
             c.drawString(ML + 92 * mm, y, '•  ' + C.SKILLS[row + half])
-        y -= 4.35 * mm
+        y -= 4.2 * mm
 
     # ---------- education / languages / interests ----------
-    for head, lines in (C.EDU, C.LANGS, C.INTERESTS):
-        label(head, gap_before=1.7 * mm)
+    for head, lines in (C.EDU, C.LANGS, C.MILITARY, C.INTERESTS):
+        label(head, gap_before=1.5 * mm)
         for k, ln in enumerate(lines):
-            c.setFont('R', 9.5 if k == 0 else 8.8)
+            c.setFont('R', 9.2 if k == 0 else 8.6)
             c.setFillColor(BODY if k == 0 else MUTE)
             c.drawString(ML, y, ln)
-            y -= 4.4 * mm
+            y -= 3.8 * mm
 
     # ---------- footer ----------
     y -= 2.0 * mm
