@@ -40,11 +40,11 @@ PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
 # ---------------- content: enriched with the hands-on work ----------------
-SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
-           'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
-           "commissions equipment in patients' homes, hospital wards and intensive care, then trains "
-           'patients, nurses and physicians on set-up, alarms and fault handling.')
-
+SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
+           'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
+           'processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Trains patients, nurses and '
+           'physicians, and coordinates warranty, spare parts and service flow across five '
+           'branches.')
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting & fault diagnosis',
@@ -55,7 +55,6 @@ SKILLS = [
     'Device programming — MED-EL MAESTRO',
     'Warranty handling & service documentation',
     'Spare-parts planning across branches',
-    'Product presentations & clinical workshops',
     'Planning, organisation & leadership',
 ]
 
