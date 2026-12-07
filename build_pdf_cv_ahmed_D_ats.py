@@ -111,10 +111,10 @@ def build(path):
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=9.2, lead=4.4 * mm, after=0.6 * mm)
+    line(C.SUMMARY, size=8.8, lead=4.1 * mm, after=0.2 * mm)
 
     # ---------- experience ----------
-    label('EXPERIENCE', gap_before=2.6 * mm)
+    label('EXPERIENCE', gap_before=2.4 * mm)
     for i, (date, role, org, place, bullets) in enumerate(C.EXPERIENCE):
         if i:
             y -= 1.2 * mm
@@ -140,19 +140,19 @@ def build(path):
         c.setFont('R', 8.3)
         c.setFillColor(MUTE)
         c.drawRightString(ML + CW, y, place)
-        y -= 4.4 * mm
+        y -= 4.1 * mm
 
         for b in bullets:
-            lines = wrap(b, 'R', 9.2, CW - 4.6 * mm)
-            c.setFont('R', 9.2)
+            lines = wrap(b, 'R', 8.9, CW - 4.6 * mm)
+            c.setFont('R', 8.9)
             c.setFillColor(BODY)
             c.drawString(ML, y, '•')
             for k, ln in enumerate(lines):
-                c.drawString(ML + 4.6 * mm, y - k * 4.25 * mm, ln)
-            y -= len(lines) * 4.25 * mm + 1.5 * mm
+                c.drawString(ML + 4.6 * mm, y - k * 4.05 * mm, ln)
+            y -= len(lines) * 4.05 * mm + 1.1 * mm
 
     # ---------- training ----------
-    label('TRAINING', gap_before=2.8 * mm)
+    label('TRAINING', gap_before=2.4 * mm)
     for date, title, where in C.TRAINING:
         c.setFont('R', 9.8)
         c.setFillColor(INK)
@@ -167,7 +167,7 @@ def build(path):
         y -= 4.4 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=2.8 * mm)
+    label('CORE SKILLS', gap_before=2.4 * mm)
     half = (len(C.SKILLS) + 1) // 2
     for row in range(half):
         c.setFont('R', 9.2)
@@ -179,7 +179,7 @@ def build(path):
 
     # ---------- education / languages / interests ----------
     for head, lines in (C.EDU, C.LANGS, C.INTERESTS):
-        label(head, gap_before=2.8 * mm)
+        label(head, gap_before=2.2 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.5 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)

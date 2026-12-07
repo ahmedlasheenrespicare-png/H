@@ -39,6 +39,52 @@ HAIR = HexColor('#E2E6E9')
 PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
+# ---------------- content: enriched with the hands-on work ----------------
+SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
+           'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
+           'commissions equipment in patients\' homes, hospital wards and intensive care, then '
+           'trains patients, nurses and physicians on set-up, alarms and fault handling — from '
+           'first-line technical calls to maintenance to manufacturer specifications.')
+
+EXPERIENCE = [
+    dict(role='Senior Engineer — Service & Repair',
+         org='Attieh Medico · MED-EL agency', place='Riyadh, Saudi Arabia',
+         date='2020 — Present',
+         bullets=[
+             'Lead service and repair of MED-EL cochlear-implant systems — diagnostics, '
+             'troubleshooting and maintenance to manufacturer specifications.',
+             'Run technical service visits and support calls for hospitals, clinics and audiology '
+             'centres, keeping device downtime to a minimum.',
+             'Report issues with clear technical information and recommended solutions, following '
+             'every case through to a verified fix.',
+             'Manage stock and spare parts, arranging loaner and replacement units to meet end-user '
+             'demand, and train medical staff on device handling.',
+         ]),
+    dict(role='Technical Support Engineer',
+         org='Respicare · Sleep medicine & home-care ventilation', place='Resmed & Philips devices',
+         date='2015 — 2019',
+         bullets=[
+             'Installed and commissioned CPAP, BiPAP and home-care ventilation in patients\' homes, '
+             'hospital wards and intensive care, plus portable oxygen units for patients with low '
+             'blood oxygen.',
+             'Trained patients, nurses and physicians on device set-up and daily use, what each '
+             'alarm means and how to respond to it.',
+             'Presented the company\'s sleep and critical-care ventilation range to doctors at '
+             'in-service workshops and hospital visits.',
+             'Supported stepping patients down from ICU to a standard room once stable on our '
+             'ventilator, freeing critical-care beds.',
+         ]),
+    dict(role='Technical Support Engineer',
+         org='Egycare · Sleep medicine & home-care ventilation', place='Resmed agency',
+         date='2013 — 2015',
+         bullets=[
+             'Installed, set up and serviced respiratory-care equipment in homes and hospitals, '
+             'including ICU installations.',
+             'Performed preventive maintenance and fault reporting, supporting end-users through the '
+             'whole device life cycle.',
+         ]),
+]
+
 M = 15 * mm
 CW = W - 2 * M
 BOTTOM_LIMIT = 283 * mm
@@ -286,17 +332,17 @@ def build_D1(path):
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 5.6 * mm
-    y = body_text(c, M, y, CW, SUMMARY, size=9.2, lead=4.3 * mm, after=0.6 * mm)
+    y = body_text(c, M, y, CW, SUMMARY, size=8.7, lead=4.05 * mm, after=0.2 * mm)
 
-    y = sect(c, M, y, 'EXPERIENCE', CW, before=3.4 * mm)
+    y = sect(c, M, y, 'EXPERIENCE', CW, before=2.8 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
             y -= 2.6 * mm
-        y = role_head(c, M, y, CW, job, role=11.0, after_date=4.4 * mm, after_role=4.3 * mm,
-                      after_org=3.3 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=9.0, lead=4.25 * mm, gap=1.1 * mm)
+        y = role_head(c, M, y, CW, job, role=10.6, after_date=4.1 * mm, after_role=4.0 * mm,
+                      after_org=2.9 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.6, lead=4.0 * mm, gap=0.8 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=3.4 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=2.8 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -306,12 +352,12 @@ def build_D1(path):
         c.setFont('LatoR', 8.4)
         c.setFillColor(MUTE)
         c.drawString(M, y, where)
-        y -= 4.2 * mm
+        y -= 4.0 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=3.0 * mm)
-    y = skills_two_col(c, M, y, CW, size=9.0, lead=4.4 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.4 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.7, lead=4.2 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=2.8 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=2.2 * mm)
     c.setFont('LatoR', 9.6)
     c.setFillColor(INK)
     c.drawString(M, y, "%s — %s" % (EDU[0], EDU[3]))
@@ -553,32 +599,32 @@ def build_D4(path):
     c.rect(0, H - BH - 1.0 * mm, W, 1.0 * mm, stroke=0, fill=1)
 
     y = H - BH - 7.0 * mm
-    y = body_text(c, M, y, CW, SUMMARY, size=9.2, lead=4.35 * mm, after=1.2 * mm)
+    y = body_text(c, M, y, CW, SUMMARY, size=8.7, lead=4.05 * mm, after=0.2 * mm)
 
-    y = sect(c, M, y, 'EXPERIENCE', CW, before=4.4 * mm)
+    y = sect(c, M, y, 'EXPERIENCE', CW, before=3.0 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 3.0 * mm
-        y = role_head(c, M, y, CW, job, role=11.2, after_date=4.5 * mm, after_role=4.4 * mm,
-                      after_org=3.4 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=9.0, lead=4.3 * mm, gap=1.4 * mm)
+            y -= 2.4 * mm
+        y = role_head(c, M, y, CW, job, role=10.6, after_date=4.1 * mm, after_role=4.0 * mm,
+                      after_org=2.9 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.6, lead=4.0 * mm, gap=0.8 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=4.4 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=3.0 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
         c.drawString(M, y, title)
         label_r(c, M + CW, y, when, RUST, 7.6, 1.0)
-        y -= 4.4 * mm
+        y -= 4.0 * mm
         c.setFont('LatoR', 8.4)
         c.setFillColor(MUTE)
         c.drawString(M, y, where)
         y -= 4.2 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=3.6 * mm)
-    y = skills_two_col(c, M, y, CW, size=9.0, lead=4.4 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.6 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.7, lead=4.2 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=3.2 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=2.4 * mm)
     c.setFont('LatoR', 9.6)
     c.setFillColor(INK)
     c.drawString(M, y, "%s — %s" % (EDU[0], EDU[3]))
@@ -588,7 +634,7 @@ def build_D4(path):
     c.drawString(M, y, '%s, %s' % (EDU[1], EDU[2]))
     y -= 4.8 * mm
 
-    y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=2.8 * mm)
+    y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=2.2 * mm)
     c.setFont('LatoR', 9.0)
     c.setFillColor(BODY)
     c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   ' + '  ·  '.join(INTERESTS))
@@ -641,12 +687,12 @@ def build_D5(path):
     gutter_x = M + GUT - 3 * mm
 
     y = H - BH - 8.5 * mm
-    y = body_text(c, M, y, CW, SUMMARY, size=9.2, lead=4.4 * mm, after=0.8 * mm)
+    y = body_text(c, M, y, CW, SUMMARY, size=8.6, lead=4.0 * mm, after=0.2 * mm)
 
-    y = sect(c, M, y, 'EXPERIENCE', CW, before=4.0 * mm)
+    y = sect(c, M, y, 'EXPERIENCE', CW, before=2.6 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 2.6 * mm
+            y -= 2.2 * mm
         start = y
         tracked(c, M, y, job['date'].upper(), 'LatoBd', 7.5, RUST, 1.0)
         c.setFont('LatoBd', 11.2)
@@ -661,12 +707,12 @@ def build_D5(path):
             c.setFillColor(MUTE)
             c.drawRightString(x + wid, y, job['place'])
         y -= 3.6 * mm
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.9, lead=4.25 * mm, gap=1.2 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=8.5, lead=3.95 * mm, gap=0.8 * mm)
         c.setStrokeColor(HAIR)
         c.setLineWidth(0.6)
         c.line(gutter_x, start + 1.8 * mm, gutter_x, y + 1.4 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=4.2 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=2.8 * mm)
     for title, where, when in TRAINING:
         tracked(c, M, y, when.upper(), 'LatoBd', 7.5, RUST, 1.0)
         c.setFont('LatoR', 9.2)
@@ -675,12 +721,12 @@ def build_D5(path):
         c.setFont('LatoR', 8.3)
         c.setFillColor(MUTE)
         c.drawRightString(x + wid, y, where)
-        y -= 6.2 * mm
+        y -= 5.4 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=3.4 * mm)
-    y = skills_two_col(c, M, y, CW, size=9.2, lead=4.6 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.4 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.6, lead=4.1 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=3.2 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=2.2 * mm)
     tracked(c, M, y, EDU[3], 'LatoBd', 7.5, RUST, 1.0)
     c.setFont('LatoR', 9.3)
     c.setFillColor(INK)
