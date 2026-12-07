@@ -31,8 +31,8 @@ FONT = 'Calibri'
 NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
 ROLE2 = 'Service  ·  Repair  ·  Technical Sales Support'
-CONTACT = ('Cairo, Egypt   ·   +20 107 033 0835   ·   +966 59 397 8698   ·   '
-           'ahmedlasheenrespicare@gmail.com   ·   streammasterstore.com')
+CONTACT = ('Egypt & Saudi Arabia  ·  Saudi iqama — transferable  ·  '
+           '+20 107 033 0835  ·  +966 59 397 8698  ·  ahmedlasheenrespicare@gmail.com')
 
 SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Presents device ranges to clinicians, runs warranty, spare parts and service flow across five branches, and sells online through his own store. Now moving into medical device sales.')
 EXPERIENCE = [
@@ -85,7 +85,8 @@ SKILLS = [
 EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
                      'Systems & Bio-medical Engineering, Cairo University'])
 LANGS = ('LANGUAGES', ['Arabic — Excellent   ·   English — Excellent'])
-MILITARY = ('MILITARY SERVICE', ['Egyptian Armed Forces — completed one year of service'])
+MILITARY = ('MILITARY SERVICE', ['Egyptian Armed Forces — one year of service, completed'])
+REGISTRATION = ('REGISTRATION', ['Saudi Council of Engineers — member while in Riyadh'])
 INTERESTS = ('INTERESTS', ['Football  ·  Travelling  ·  Driving licence'])
 
 
