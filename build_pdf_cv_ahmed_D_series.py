@@ -95,7 +95,7 @@ def photo_rect(c, x, y_top, side, radius=2.0 * mm, ring=None, ring_w=1.2,
 
 
 def photo_img(c, x, y_top, w, h, radius=2.0 * mm, ring=None, ring_w=1.2,
-              shadow=None, src='source_photo.png'):
+              shadow=None, src='source_photo.png', matte=0.0, matte_color=None):
     """The WHOLE portrait (suit, shoulders, background) inside a w x h frame.
 
     The source is 912x1152, so a frame near that aspect shows the full photo
@@ -143,6 +143,19 @@ def photo_img(c, x, y_top, w, h, radius=2.0 * mm, ring=None, ring_w=1.2,
     layer = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
     layer.paste(src_im, (int(fx), int(fy)), mask)
     im = PILImage.alpha_composite(im, layer)
+
+    if matte:
+        # white mount around the photo: the print sits inside a card, so the
+        # subject reads smaller (and the photo keeps its own aspect ratio)
+        mc = rgba(matte_color or (255, 255, 255, 255))
+        mt = int(matte * S)
+        card = PILImage.new('RGBA', (int(fw) + 2 * mt, int(fh) + 2 * mt), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle(
+            [0, 0, card.width - 1, card.height - 1], radius=int(radius * S) + mt // 2, fill=mc)
+        crop = im.crop((int(fx), int(fy), int(fx + fw), int(fy + fh)))
+        card.paste(crop, (mt, mt), crop)
+        im = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
+        im.paste(card, (int(fx) - mt, int(fy) - mt), card)
 
     path = '/tmp/whole_ph_%d_%d_%d.png' % (int(w), int(h), int(x))
     im.save(path)
@@ -251,11 +264,12 @@ def build_D1(path):
     c.rect(0, 0, W, H, stroke=0, fill=1)
 
     top = H - 14 * mm
-    ph_w, ph_h = 30.0 * mm, 34.0 * mm
-    photo_img(c, M, top, ph_w, ph_h, radius=1.8 * mm,
-              ring=(255, 255, 255, 255), ring_w=1.2, shadow=(0, 3, 7, (20, 30, 40, 80)))
+    ph_w, ph_h = 27.0 * mm, 34.1 * mm          # the source photo's own 912x1152 ratio
+    MATTE = 3.4 * mm
+    photo_img(c, M + MATTE, top - MATTE, ph_w, ph_h, radius=0.6 * mm,
+              shadow=(0, 2, 5, (20, 30, 40, 45)), matte=MATTE, src='source_photo.png')
 
-    nx = M + ph_w + 9 * mm
+    nx = M + ph_w + 2 * MATTE + 9 * mm
     c.setFont('LatoBk', 24)
     c.setFillColor(INK)
     c.drawString(nx, top - 10.5 * mm, NAME)
@@ -268,7 +282,7 @@ def build_D1(path):
     c.setFillColor(BODY)
     c.drawString(nx, top - 26.4 * mm, '  ·  '.join(CONTACT))
 
-    y = top - ph_h - 4.2 * mm
+    y = top - ph_h - 2 * MATTE - 4.2 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 5.6 * mm
