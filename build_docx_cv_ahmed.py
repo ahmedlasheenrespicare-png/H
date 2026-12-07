@@ -40,10 +40,9 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
            'physicians, and coordinates warranty, spare parts and service flow across five '
            'branches.')
 EXPERIENCE = [
-    ('2024 — PRESENT', 'Remote Technical Support',
-     'Attieh Medico · MED-EL agency (remote)', 'Egypt', [
-         'Continued with Attieh Medico remotely from Egypt: technical support for their products and day-to-day follow-up with the branches.',
-         'Built and now run the company website.',
+    ('2024 — PRESENT', 'Freelance — Digital Products & Web',
+     'Self-employed', 'Egypt', [
+         'Built the website myself and now run it — an online store selling digital products.',
      ]),
     ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
