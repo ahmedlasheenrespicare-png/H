@@ -33,11 +33,11 @@ ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
 ROLE2 = 'Service  ·  Repair  ·  Technical Support'
 CONTACT = 'Riyadh, Saudi Arabia   ·   055 856 7351   ·   ahmedlasheenrespicare@gmail.com'
 
-SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
-           'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
-           "commissions equipment in patients' homes, hospital wards and intensive care, then trains "
-           'patients, nurses and physicians on set-up, alarms and fault handling.')
-
+SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
+           'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
+           'processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Trains patients, nurses and '
+           'physicians, and coordinates warranty, spare parts and service flow across five '
+           'branches.')
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh, Saudi Arabia', [
