@@ -36,32 +36,24 @@ CONTACT = ('Egypt & Saudi Arabia  ·  Saudi iqama — transferable  ·  '
 
 SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Presents device ranges to clinicians, runs warranty, spare parts and service flow across five branches, and sells online through his own store. Now moving into medical device sales.')
 EXPERIENCE = [
-    ('2024 — PRESENT', 'Online Store — Digital Products',
-     'Stream Master Store · Self-employed', 'Egypt', [
-         'Bought stock, priced it, wrote the listings and handle orders and customer support for an online store selling digital products — built and now run the website.',
-     ]),
-    ('2020 — 2024', 'Senior Engineer — Service & Repair',
+    ('2020 — 2024', 'Technical Support Engineer',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
          'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch\'s sales and implant surgery volumes, and spare parts for all five branches.',
-     ]),
-    ('2019 — 2020', 'Self-employed — Home Oxygen Rental',
-     'Own business', 'Cairo, Egypt', [
-         'Bought home oxygen concentrators and rented them to patients with chronic low blood oxygen — delivery, set-up and user training.',
-         'Kept units serviced and swapped faulty ones so patients always had a working device.',
-     ]),
-    ('2015 — 2019', 'Technical Support Engineer',
-     'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
-         "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
-         "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
-         'Supported stepping patients down from ICU to a standard room once stable, freeing critical-care beds; also covered the Alexandria branch for six months.',
+         "Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch's sales and implant surgery volumes, and spare parts for all five branches.",
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Resmed agency', 'Nasr City, Cairo', [
-         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations, plus preventive maintenance and fault reporting.',
+         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
+         'Ran preventive maintenance visits and reported every fault with the manufacturer, keeping the installed fleet working in Cairo.',
+     ]),
+    ('2019 — 2020  ·  2024 — PRESENT', 'Freelance & Self-employment',
+     'Own business', 'Egypt', [
+         'Stream Master Store — built and now run the website of my own online store, selling digital products.',
+         'Buy the stock, set the prices, write the listings and handle orders and customer support.',
+         'Separately, after leaving Respicare, bought home oxygen concentrators and rented them to patients with chronic low blood oxygen — delivery, set-up and user training, with units serviced and faulty ones swapped.',
      ]),
 ]
 
