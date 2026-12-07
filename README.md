@@ -34,12 +34,16 @@ Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
 | `Ahmed_Lashin_CV_D.pdf` | Minimal — white, ink + rust accent, dates in a left gutter (most ATS/print friendly) |
 | `Ahmed_Lashin_CV_E.pdf` | Modular soft-UI cards on a cool grey field |
 | `Ahmed_Lashin_CV_options.html` | Gallery of all five, Arabic captions |
+| `Ahmed_Lashin_CV_D_ATS.docx` | Design D as an editable Word file — no tables, no images, one flat column (ATS-safe) |
+| `Ahmed_Lashin_CV_D_ATS.pdf` | Same layout exported to PDF, all text selectable |
 
 Rebuild:
 ```bash
 python3 build_pdf_cv_ahmed.py            # design A
 python3 build_pdf_cv_ahmed_variants.py   # designs B, C, D, E
 python3 build_ahmed_gallery.py           # Arabic gallery
+python3 build_docx_cv_ahmed.py           # design D as Word (.docx)
+python3 build_pdf_cv_ahmed_D_ats.py      # design D as a clean ATS PDF
 ```
 Source content: `assets/ahmed/source_cv.pdf` (the original three-page CV) and
 `assets/ahmed/source_photo.png` (the studio portrait supplied separately).
