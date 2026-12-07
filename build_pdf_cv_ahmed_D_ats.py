@@ -143,13 +143,13 @@ def build(path):
         y -= 3.95 * mm
 
         for b in bullets:
-            lines = wrap(b, 'R', 8.6, CW - 4.4 * mm)
-            c.setFont('R', 8.6)
+            lines = wrap(b, 'R', 8.4, CW - 4.2 * mm)
+            c.setFont('R', 8.4)
             c.setFillColor(BODY)
             c.drawString(ML, y, '•')
             for k, ln in enumerate(lines):
-                c.drawString(ML + 4.4 * mm, y - k * 3.95 * mm, ln)
-            y -= len(lines) * 3.95 * mm + 0.9 * mm
+                c.drawString(ML + 4.2 * mm, y - k * 3.85 * mm, ln)
+            y -= len(lines) * 3.85 * mm + 0.8 * mm
 
     # ---------- training ----------
     label('TRAINING', gap_before=2.2 * mm)
@@ -167,7 +167,7 @@ def build(path):
         y -= 4.4 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=2.2 * mm)
+    label('CORE SKILLS', gap_before=2.0 * mm)
     half = (len(C.SKILLS) + 1) // 2
     for row in range(half):
         c.setFont('R', 9.2)
@@ -179,7 +179,7 @@ def build(path):
 
     # ---------- education / languages / interests ----------
     for head, lines in (C.EDU, C.LANGS, C.INTERESTS):
-        label(head, gap_before=2.0 * mm)
+        label(head, gap_before=1.8 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.5 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)
