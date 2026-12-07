@@ -224,42 +224,27 @@ def background():
     # A feathered ellipse mask plus a blurred dark backplate makes the figure sit
     # in the navy like a studio portrait rather than a pasted rectangle.
     port0 = PILImage.open(os.path.join(AS, 'ahmed', 'portrait.png')).convert('RGBA')
-    tw = int(sw * 1.02)
+    tw = int(sw * 0.90)
     th = int(tw * port0.height / port0.width)
     port = port0.resize((tw, th), PILImage.LANCZOS)
-    top = int(0.5 * mm * S)
-    off = -int(sw * 0.01)
+    top = int(2.0 * mm * S)
+    off = int((sw - tw) / 2)
 
     mask = PILImage.new('L', (tw, th), 0)
-    ImageDraw.Draw(mask).ellipse([tw * 0.00, th * 0.40 - th * 0.47,
-                                  tw * 1.00, th * 0.40 + th * 0.47], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(0.12 * tw))
+    ImageDraw.Draw(mask).ellipse([-tw * 0.10, th * 0.40 - th * 0.55,
+                                  tw * 1.10, th * 0.40 + th * 0.55], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(0.09 * tw))
+    # let the jacket dissolve into the column instead of ending on a hard line
+    yy = np.arange(th)[:, None] / th
+    mask = PILImage.fromarray(
+        (np.array(mask) * np.clip((0.98 - yy) / 0.20, 0, 1) ** 1.3).astype('uint8'))
 
     arr = np.array(port).astype(float)
     arr[:, :, 3] = np.array(mask) * (arr[:, :, 3] / 255.0)
     sharp = PILImage.fromarray(np.clip(arr, 0, 255).astype('uint8'))
 
-    halo = sharp.filter(ImageFilter.GaussianBlur(0.065 * tw))
-    ha = np.array(halo).astype(float)
-    ha[:, :, :3] *= 0.34
-    halo = PILImage.fromarray(np.clip(ha, 0, 255).astype('uint8'))
-
-    for layer in (halo, sharp):
-        region = panel.crop((off, top, off + tw, top + th)).convert('RGBA')
-        panel.paste(PILImage.alpha_composite(region, layer).convert('RGB'), (off, top))
-
-    # a navy scrim over the chest, so the figure blends into the column and the
-    # name reads cleanly on top of it
-    y0, y1 = int(40 * mm * S), int(78 * mm * S)
-    scrim = PILImage.new('RGBA', (sw, y1 - y0), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(scrim)
-    n = y1 - y0
-    for i in range(n):
-        # smooth in and out — a flat ramp leaves a visible seam at both ends
-        a = int(208 * (math.sin(math.pi * (i / n)) ** 0.8))
-        sd.line([(0, i), (sw, i)], fill=NAVY_B + (a,))
-    region = panel.crop((0, y0, sw, y1)).convert('RGBA')
-    panel.paste(PILImage.alpha_composite(region, scrim).convert('RGB'), (0, y0))
+    region = panel.crop((off, top, off + tw, top + th)).convert('RGBA')
+    panel.paste(PILImage.alpha_composite(region, sharp).convert('RGB'), (off, top))
 
     img = PILImage.new('RGB', (w, h), (255, 255, 255))
     img.paste(panel, (0, 0))
@@ -456,7 +441,7 @@ def build(path):
     panel_end = t
 
     # ---- name (drawn after blocks so the photo never covers it) ----
-    name_top = 62.0
+    name_top = 66.0
     tracked(c, px, Y(name_top), NAME_FIRST, 'LatoBk', 21.0, WHITE, 2.2)
     tracked(c, px, Y(name_top + 9.0), NAME_LAST, 'LatoBk', 21.0, WHITE, 2.2)
     c.setFillColor(TEAL)

@@ -34,10 +34,12 @@ Rebuild:
 ```bash
 python3 build_pdf_cv_ahmed.py
 ```
-Source content: `assets/ahmed/source_cv.pdf` (the original three-page CV).
-The portrait is extracted from the embedded image of that PDF and stored as the
-cut-out `assets/ahmed/portrait.png`; the build feathers it into the navy with a
-soft ellipse mask plus a navy scrim, so the white jacket has no visible edge.
+Source content: `assets/ahmed/source_cv.pdf` (the original three-page CV) and
+`assets/ahmed/source_photo.png` (the studio portrait supplied separately).
+The portrait is cut out of that photo (edge-aware background removal, colour
+decontamination so no grey fringe survives) and stored as
+`assets/ahmed/portrait.png`; the build feathers it into the navy column with a
+soft ellipse mask plus a dissolve over the jacket, so there is no visible edge.
 The single page is A4 with selectable text (letter-spaced headings are drawn with
 one text object per string, so copy/paste and ATS parsing keep real words).
 
