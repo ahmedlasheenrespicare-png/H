@@ -94,7 +94,7 @@ def build(path):
     t.textOut(C.ROLE)
     c.drawText(t)
     c.restoreState()
-    y -= 4.8 * mm
+    y -= 5.4 * mm
 
     c.setFont('R', 8.8)
     c.setFillColor(MUTE)
@@ -104,17 +104,17 @@ def build(path):
     c.setFont('R', 8.0)
     c.setFillColor(BODY)
     c.drawString(ML, y, C.CONTACT)
-    y -= 4.6 * mm
+    y -= 5.2 * mm
     c.setStrokeColor(RULE)
     c.setLineWidth(0.8)
     c.line(ML, y, ML + CW, y)
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=7.8, lead=3.5 * mm, after=0.0 * mm)
+    line(C.SUMMARY, size=8.2, lead=3.7 * mm, after=0.4 * mm)
 
     # ---------- experience ----------
-    label('EXPERIENCE', gap_before=1.3 * mm)
+    label('EXPERIENCE', gap_before=2.2 * mm)
     for i, (date, role, org, place, bullets) in enumerate(C.EXPERIENCE):
         if i:
             y -= 1.2 * mm
@@ -152,25 +152,25 @@ def build(path):
             y -= len(lines) * 3.45 * mm + 0.3 * mm
 
     # ---------- training ----------
-    label('TRAINING', gap_before=1.2 * mm)
+    label('TRAINING', gap_before=2.0 * mm)
     for date, title, where in C.TRAINING:
-        c.setFont('R', 9.8)
+        c.setFont('R', 10.0)
         c.setFillColor(INK)
         c.drawString(ML, y, title)
         c.setFont('B', 8)
         c.setFillColor(RUST)
         c.drawRightString(ML + CW, y, date)
-        y -= 3.9 * mm
+        y -= 4.1 * mm
         c.setFont('R', 8.4)
         c.setFillColor(MUTE)
         c.drawString(ML, y, where)
-        y -= 3.7 * mm
+        y -= 4.3 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=1.2 * mm)
+    label('CORE SKILLS', gap_before=1.9 * mm)
     half = (len(C.SKILLS) + 1) // 2
     colw = CW / 2.0
-    ssz = 9.2
+    ssz = 9.4
     widest = max(pdfmetrics.stringWidth(sk, 'R', ssz) for sk in C.SKILLS)
     if widest > colw - 6 * mm:
         ssz = ssz * (colw - 6 * mm) / widest
@@ -180,19 +180,19 @@ def build(path):
         c.drawString(ML, y, '•  ' + C.SKILLS[row])
         if row + half < len(C.SKILLS):
             c.drawString(ML + colw, y, '•  ' + C.SKILLS[row + half])
-        y -= 3.7 * mm
+        y -= 3.9 * mm
 
     # ---------- education / languages / interests ----------
     for head, lines in (C.EDU, C.LANGS, C.REGISTRATION, C.MILITARY, C.INTERESTS):
-        label(head, gap_before=0.9 * mm)
+        label(head, gap_before=1.6 * mm)
         for k, ln in enumerate(lines):
-            c.setFont('R', 9.2 if k == 0 else 8.6)
+            c.setFont('R', 9.4 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)
             c.drawString(ML, y, ln)
-            y -= 3.0 * mm
+            y -= 3.3 * mm
 
     # ---------- footer ----------
-    y -= 1.0 * mm
+    y -= 2.2 * mm
     c.setFont('R', 8)
     c.setFillColor(MUTE)
     c.drawString(ML, y, 'Ahmed Lashin  ·  Curriculum Vitae  ·  References available on request')
