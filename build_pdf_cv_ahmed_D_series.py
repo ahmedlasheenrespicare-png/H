@@ -57,16 +57,22 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
+    dict(role='Remote Technical Support',
+         org='Attieh Medico · MED-EL agency (remote)', place='Egypt',
+         date='2024 — Present',
+         bullets=[
+             'Continued with Attieh Medico remotely from Egypt: technical support for their products and day-to-day follow-up with the branches.',
+             'Built and now run the company website.',
+         ]),
     dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
-         date='2020 — Present',
+         date='2020 — 2024',
          bullets=[
              'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
              "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-             'Run the Riyadh head office: the Jeddah, Abha, Khobar and Buraidah branches call in for troubleshooting and send their service sheets through this office to the manufacturer.',
-             "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
+             'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — troubleshooting, service sheets to the manufacturer, and accessories and spare parts for all five branches.',
          ]),
     dict(role='Self-employed — Home Oxygen Rental',
          org='Own business', place='Cairo, Egypt',
@@ -81,8 +87,7 @@ EXPERIENCE = [
          bullets=[
              "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
              "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
-             'Supported stepping patients down from ICU to a standard room once stable on our ventilator, freeing critical-care beds.',
-             'Covered the Alexandria branch for a six-month assignment.',
+             'Supported stepping patients down from ICU to a standard room once stable, freeing critical-care beds; also covered the Alexandria branch for six months.',
          ]),
     dict(role='Technical Support Engineer',
          org='Egycare · Resmed agency', place='Nasr City, Cairo',
@@ -91,6 +96,9 @@ EXPERIENCE = [
              'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations, plus preventive maintenance and fault reporting.',
          ]),
 ]
+
+CONTACT = ['Cairo, Egypt', '+20 107 033 0835', '+966 59 397 8698',
+           'ahmedlasheenrespicare@gmail.com']
 
 M = 15 * mm
 CW = W - 2 * M
@@ -338,18 +346,18 @@ def build_D1(path):
     y = top - ph_h - 2 * MATTE - 4.2 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
-    y -= 5.6 * mm
+    y -= 5.0 * mm
     y = body_text(c, M, y, CW, SUMMARY, size=8.3, lead=3.8 * mm, after=0.0 * mm)
 
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.4 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 1.4 * mm
-        y = role_head(c, M, y, CW, job, role=10.2, after_date=3.7 * mm, after_role=3.6 * mm,
-                      after_org=2.4 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.3, lead=3.75 * mm, gap=0.4 * mm)
+            y -= 0.9 * mm
+        y = role_head(c, M, y, CW, job, role=9.9, after_date=3.2 * mm, after_role=3.1 * mm,
+                      after_org=3.1 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.0, lead=3.5 * mm, gap=0.25 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=2.2 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=1.9 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -362,7 +370,7 @@ def build_D1(path):
         y -= 3.6 * mm
 
     y = sect(c, M, y, 'CORE SKILLS', CW, before=1.8 * mm)
-    y = skills_two_col(c, M, y, CW, size=8.3, lead=3.8 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.1, lead=3.7 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=1.6 * mm)
     c.setFont('LatoR', 9.6)
@@ -372,7 +380,7 @@ def build_D1(path):
     c.setFont('LatoR', 8.8)
     c.setFillColor(MUTE)
     c.drawString(M, y, '%s, %s' % (EDU[1], EDU[2]))
-    y -= 4.2 * mm
+    y -= 3.6 * mm
 
     y = sect(c, M, y, 'LANGUAGES  ·  MILITARY SERVICE', CW, before=1.8 * mm)
     c.setFont('LatoR', 9.0)
@@ -472,7 +480,7 @@ def build_D2(path):
         if i:
             y -= 1.2 * mm
         y = role_head(c, x, y, wid, job, role=10.4, org=8.6, place=7.9,
-                      after_date=3.8 * mm, after_role=3.7 * mm, after_org=2.5 * mm)
+                      after_date=3.8 * mm, after_role=3.7 * mm, after_org=3.4 * mm)
         y = bullet_list(c, x, y, wid, job['bullets'], size=8.3, lead=3.75 * mm, gap=0.4 * mm)
 
     y = sect(c, x, y, 'TRAINING', wid, before=3.0 * mm)
@@ -533,15 +541,15 @@ def build_D3(path):
     y -= 3.4 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
-    y -= 4.6 * mm
+    y -= 4.0 * mm
     y = body_text(c, M, y, CW, SUMMARY, size=8.3, lead=3.8 * mm, after=0.0 * mm)
 
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.3 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 1.4 * mm
-        y = role_head(c, M, y, CW, job, role=10.2, after_date=3.7 * mm, after_role=3.6 * mm, after_org=2.4 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.3, lead=3.75 * mm, gap=0.4 * mm)
+            y -= 0.9 * mm
+        y = role_head(c, M, y, CW, job, role=9.9, after_date=3.2 * mm, after_role=3.1 * mm, after_org=3.1 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.0, lead=3.5 * mm, gap=0.25 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=2.2 * mm)
     for title, where, when in TRAINING:
@@ -556,7 +564,7 @@ def build_D3(path):
         y -= 3.9 * mm
 
     y = sect(c, M, y, 'CORE SKILLS', CW, before=1.8 * mm)
-    y = skills_two_col(c, M, y, CW, size=8.3, lead=3.8 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.1, lead=3.7 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=2.1 * mm)
     c.setFont('LatoR', 9.6)
@@ -702,13 +710,13 @@ def build_D5(path):
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.2 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 1.2 * mm
+            y -= 0.8 * mm
         start = y
         tracked(c, M, y, job['date'].upper(), 'LatoBd', 7.5, RUST, 1.0)
         c.setFont('LatoBd', 11.2)
         c.setFillColor(INK)
         c.drawString(x, y, job['role'])
-        y -= 4.0 * mm
+        y -= 3.6 * mm
         c.setFont('LatoR', 8.9)
         c.setFillColor(BODY)
         c.drawString(x, y, job['org'])
@@ -717,7 +725,7 @@ def build_D5(path):
             c.setFillColor(MUTE)
             c.drawRightString(x + wid, y, job['place'])
         y -= 3.6 * mm
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.1, lead=3.7 * mm, gap=0.35 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=7.9, lead=3.55 * mm, gap=0.3 * mm)
         c.setStrokeColor(HAIR)
         c.setLineWidth(0.6)
         c.line(gutter_x, start + 1.8 * mm, gutter_x, y + 1.4 * mm)
