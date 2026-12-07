@@ -28,7 +28,7 @@ from build_pdf_cv_ahmed_variants import (
     EDU, LANGS, INTERESTS, FOCUS, DEVICES,
 )
 
-ROLE2 = 'Service  ·  Repair  ·  Technical Sales Support'
+ROLE2 = 'Patient Support  ·  Device Education  ·  Technical Sales'
 
 LANG_LINE = 'Arabic — Excellent   ·   English — Excellent'
 REG_LINE = ('Egyptian Engineers Syndicate — member   ·   '
@@ -48,18 +48,18 @@ PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
 # ---------------- content: enriched with the hands-on work ----------------
-SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Presents device ranges to clinicians, runs warranty, spare parts and service flow across five branches, and sells online through his own store. Now moving into medical device sales.')
+SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage across five branches. Works with patients, clinicians and branch teams; now seeking patient support and medical device sales roles.')
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting, alarm explanation & fault handling',
     'Sleep & home-care devices — CPAP, BiPAP, ventilation, O2 concentrators',
-    'Patient, nurse & physician device training',
+    'Patient & clinician education — set-up, alarms, home use',
     'Product demonstration & clinical presentation',
     'Multi-branch field service & territory coverage',
     'Device programming — MED-EL MAESTRO',
-    'Warranty handling & spare-parts planning',
+    'Patient case follow-up, warranty & spare parts',
     'Online store — listings, pricing, order fulfilment',
-    'Service documentation & technical reporting',
+    'Complaint & fault reporting to manufacturers',
 ]
 
 EXPERIENCE = [
@@ -69,7 +69,7 @@ EXPERIENCE = [
          bullets=[
              'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
-             "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
+             "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
              "Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch's sales and implant surgery volumes, and spare parts for all five branches.",
          ]),
@@ -77,7 +77,7 @@ EXPERIENCE = [
          org='Respicare · Resmed & Philips devices', place='Sheraton, Cairo',
          date='2015 — 2019',
          bullets=[
-             "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
+             "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up and alarms, following each case until the device was in safe home use.",
              "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
              'Supported stepping patients down from ICU to a standard room once stable, freeing critical-care beds; also covered the Alexandria branch for six months.',
          ]),
@@ -86,7 +86,7 @@ EXPERIENCE = [
          date='2013 — 2015',
          bullets=[
              'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
-             'Ran preventive maintenance visits and reported every fault with the manufacturer, keeping the installed fleet working in Cairo.',
+             'Ran preventive maintenance visits and reported every fault and product complaint to the manufacturer, keeping the installed fleet working in Cairo.',
          ]),
     dict(role='Freelance & Self-employment',
          org='Own business', place='Egypt',
@@ -567,7 +567,7 @@ def build_D3(path):
         if i:
             y -= 0.3 * mm
         y = role_head(c, M, y, CW, job, role=9.8, after_date=3.0 * mm, after_role=2.9 * mm, after_org=2.9 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=7.9, lead=3.4 * mm, gap=0.2 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.8, lead=3.35 * mm, gap=0.2 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=1.5 * mm)
     for title, where, when in TRAINING:
@@ -581,7 +581,7 @@ def build_D3(path):
         c.drawString(M, y, where)
         y -= 3.9 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.6 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.3 * mm)
     y = skills_two_col(c, M, y, CW, size=8.2, lead=3.7 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=2.1 * mm)
