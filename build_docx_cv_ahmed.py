@@ -92,6 +92,7 @@ SKILLS = [
 EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
                      'Systems & Bio-medical Engineering, Cairo University'])
 LANGS = ('LANGUAGES', ['Arabic — Excellent   ·   English — Excellent'])
+MILITARY = ('MILITARY SERVICE', ['Egyptian Armed Forces — completed one year of service'])
 INTERESTS = ('INTERESTS', ['Football  ·  Travelling  ·  Driving licence'])
 
 
@@ -240,7 +241,7 @@ def build(path):
             set_font(p.add_run('\t' + '•    ' + right), size=9.3, color=BODY)
 
     # ---------- education / languages / interests ----------
-    for head, lines in (EDU, LANGS, INTERESTS):
+    for head, lines in (EDU, LANGS, MILITARY, INTERESTS):
         section_label(doc, head, before=3.4)
         for k, line in enumerate(lines):
             p = para(doc, after=0.6)
