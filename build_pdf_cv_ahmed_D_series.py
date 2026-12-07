@@ -28,6 +28,8 @@ from build_pdf_cv_ahmed_variants import (
     EDU, LANGS, INTERESTS, FOCUS, DEVICES,
 )
 
+ROLE2 = 'Service  ·  Repair  ·  Technical Sales Support'
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 INK = HexColor('#15202B')
@@ -40,28 +42,24 @@ PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
 # ---------------- content: enriched with the hands-on work ----------------
-SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
-           'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
-           'processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Trains patients, nurses and '
-           'physicians, and coordinates warranty, spare parts and service flow across five '
-           'branches.')
+SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Presents device ranges to clinicians, runs warranty, spare parts and service flow across five branches, and sells online through his own store. Now moving into medical device sales.')
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
-    'Troubleshooting & fault diagnosis',
+    'Troubleshooting, alarm explanation & fault handling',
     'Preventive maintenance to manufacturer specs',
     'Patient, nurse & physician device training',
-    'Alarm explanation & on-site fault handling',
+    'Product demonstration & clinical presentation',
     'Device programming — MED-EL MAESTRO',
     'Warranty handling & spare-parts planning',
     'Service documentation & technical reporting',
 ]
 
 EXPERIENCE = [
-    dict(role='Freelance — Digital Products & Web',
+    dict(role='Online Store — Digital Products',
          org='Stream Master Store · Self-employed', place='Egypt',
          date='2024 — Present',
          bullets=[
-             'Built the Stream Master Store website myself and now run it — an online store selling digital products.',
+             'Bought stock, priced it, wrote the listings and handle orders and customer support for an online store selling digital products — built and now run the website.',
          ]),
     dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
@@ -71,7 +69,7 @@ EXPERIENCE = [
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
              "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-             'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — troubleshooting, service sheets to the manufacturer, and accessories and spare parts for all five branches.',
+             'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch\'s sales and implant surgery volumes, and spare parts for all five branches.',
          ]),
     dict(role='Self-employed — Home Oxygen Rental',
          org='Own business', place='Cairo, Egypt',
@@ -533,15 +531,16 @@ def build_D3(path):
     tw = sum(pdfmetrics.stringWidth(ch, 'LatoBd', 8.2) + 1.3 for ch in tr) - 1.3
     tracked(c, cx - tw / 2, y, tr, 'LatoBd', 8.2, RUST, 1.3)
 
-    y -= 5.4 * mm
+    y -= 5.2 * mm
     c.setFillColor(BODY)
-    for k, chunk in enumerate((CONTACT[:3], CONTACT[3:])):
-        line = '   ·   '.join(chunk)
-        c.setFont('LatoR', 8.8)
-        tw = pdfmetrics.stringWidth(line, 'LatoR', 8.8)
-        c.drawString(cx - tw / 2, y - k * 4.2 * mm, line)
+    for k, txt, sz in ((0, ROLE2, 8.5),
+                       (1, '   ·   '.join(CONTACT[:3]), 8.8),
+                       (2, '   ·   '.join(CONTACT[3:]), 8.8)):
+        c.setFont('LatoR', sz)
+        tw = pdfmetrics.stringWidth(txt, 'LatoR', sz)
+        c.drawString(cx - tw / 2, y - k * 4.2 * mm, txt)
 
-    y -= 7.8 * mm
+    y -= 12.0 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 4.0 * mm
@@ -550,11 +549,11 @@ def build_D3(path):
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.3 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 0.9 * mm
-        y = role_head(c, M, y, CW, job, role=9.9, after_date=3.2 * mm, after_role=3.1 * mm, after_org=3.1 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.0, lead=3.5 * mm, gap=0.25 * mm)
+            y -= 0.6 * mm
+        y = role_head(c, M, y, CW, job, role=9.8, after_date=2.9 * mm, after_role=2.8 * mm, after_org=2.8 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.9, lead=3.45 * mm, gap=0.25 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=2.2 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=1.8 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -573,7 +572,7 @@ def build_D3(path):
     c.setFont('LatoR', 9.6)
     c.setFillColor(INK)
     c.drawString(M, y, "%s — %s   ·   %s, %s" % (EDU[0], EDU[3], EDU[1], EDU[2]))
-    y -= 5.2 * mm
+    y -= 4.4 * mm
 
     y = sect(c, M, y, 'LANGUAGES  ·  MILITARY SERVICE', CW, before=1.7 * mm)
     c.setFont('LatoR', 9.0)
