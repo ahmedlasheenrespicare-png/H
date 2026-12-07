@@ -29,10 +29,17 @@ Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
 |---|---|
 | `Ahmed_Lashin_CV.pdf` | "Navy column" — full-height deep-navy identity column (feathered portrait, contact icons, languages, education, focus areas, platforms, interests) beside a white column with a three-role experience timeline, training timeline and a two-column skills grid |
 | `Ahmed_Lashin_CV_preview.png` | 150 dpi preview |
+| `Ahmed_Lashin_CV_B.pdf` | Editorial serif — cream paper, Playfair name, double rules, two columns |
+| `Ahmed_Lashin_CV_C.pdf` | Header band — deep teal gradient band with the portrait on its edge, full-width text |
+| `Ahmed_Lashin_CV_D.pdf` | Minimal — white, ink + rust accent, dates in a left gutter (most ATS/print friendly) |
+| `Ahmed_Lashin_CV_E.pdf` | Modular soft-UI cards on a cool grey field |
+| `Ahmed_Lashin_CV_options.html` | Gallery of all five, Arabic captions |
 
 Rebuild:
 ```bash
-python3 build_pdf_cv_ahmed.py
+python3 build_pdf_cv_ahmed.py            # design A
+python3 build_pdf_cv_ahmed_variants.py   # designs B, C, D, E
+python3 build_ahmed_gallery.py           # Arabic gallery
 ```
 Source content: `assets/ahmed/source_cv.pdf` (the original three-page CV) and
 `assets/ahmed/source_photo.png` (the studio portrait supplied separately).
