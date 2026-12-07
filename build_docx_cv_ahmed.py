@@ -34,9 +34,10 @@ ROLE2 = 'Service  ·  Repair  ·  Technical Support'
 CONTACT = 'Riyadh, Saudi Arabia   ·   055 856 7351   ·   ahmedlasheenrespicare@gmail.com'
 
 SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
-           'sleep-medicine, home-care ventilation and cochlear-implant systems. Works closely with '
-           'end-users to assess requirements and deliver a high-quality customer experience — from '
-           'first-line technical calls to maintenance to manufacturer specifications.')
+           'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
+           "commissions equipment in patients' homes, hospital wards and intensive care, then trains "
+           'patients, nurses and physicians on set-up, alarms and fault handling — from first-line '
+           'technical calls to maintenance to manufacturer specifications.')
 
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
@@ -52,16 +53,20 @@ EXPERIENCE = [
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Sleep medicine & home-care ventilation', 'Resmed & Philips devices', [
-         'Supported CPAP, BiPAP and home-care ventilation devices — installation, set-up, patient '
-         'follow-up and technical call handling.',
-         'Gathered business requirements from clients with detailed data analysis, turning clinical '
-         'needs into the right device configuration.',
-         'Built lasting relationships with hospitals, distributors and patients, backed by accurate '
-         'spare-parts knowledge.',
+         "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, "
+         'hospital wards and intensive care, plus portable oxygen units for patients with low blood '
+         'oxygen.',
+         'Trained patients, nurses and physicians on device set-up and daily use, what each alarm '
+         'means and how to respond to it.',
+         "Presented the company's sleep and critical-care ventilation range to doctors at in-service "
+         'workshops and hospital visits.',
+         'Supported stepping patients down from ICU to a standard room once stable on our '
+         'ventilator, freeing critical-care beds.',
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Sleep medicine & home-care ventilation', 'Resmed agency', [
-         'Delivered technical support and field service for respiratory-care equipment across Egypt.',
+         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including '
+         'ICU installations.',
          'Performed preventive maintenance and fault reporting, supporting end-users through the whole '
          'device life cycle.',
      ]),
@@ -74,16 +79,16 @@ TRAINING = [
 ]
 
 SKILLS = [
-    'Critical thinking & troubleshooting',
-    'Requirements gathering & data analysis',
+    'Installation & commissioning — home, ward, ICU',
+    'Troubleshooting & fault diagnosis',
+    'Preventive maintenance to manufacturer specs',
     'Technical support & service calls',
-    'Maintenance to manufacturer specifications',
-    'Customer relationship management',
+    'Patient, nurse & physician device training',
+    'Alarm explanation & on-site fault handling',
+    'Product presentations & clinical workshops',
     'Fault reporting & clear documentation',
     'Stock & spare-parts management',
-    'Loaner & replacement coordination',
     'Planning, organisation & leadership',
-    'Training for medical professionals',
 ]
 
 EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
