@@ -57,12 +57,11 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
-    dict(role='Remote Technical Support',
-         org='Attieh Medico · MED-EL agency (remote)', place='Egypt',
+    dict(role='Freelance — Digital Products & Web',
+         org='Self-employed', place='Egypt',
          date='2024 — Present',
          bullets=[
-             'Continued with Attieh Medico remotely from Egypt: technical support for their products and day-to-day follow-up with the branches.',
-             'Built and now run the company website.',
+             'Built the website myself and now run it — an online store selling digital products.',
          ]),
     dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
