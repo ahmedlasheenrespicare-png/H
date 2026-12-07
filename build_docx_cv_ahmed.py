@@ -47,6 +47,7 @@ EXPERIENCE = [
          "device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, "
          'and return repaired units to our exchange pool.',
+         "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
          'Set spare-device and parts stock so patients are covered during the manufacturer repair '
          'cycle, which can take up to three months.',
          'Run the Riyadh head-office branch: branches call in for troubleshooting, route service '
@@ -85,6 +86,7 @@ SKILLS = [
     'Technical support & service calls',
     'Patient, nurse & physician device training',
     'Alarm explanation & on-site fault handling',
+    'Device programming — MED-EL MAESTRO',
     'Warranty handling & service documentation',
     'Spare-parts planning across branches',
     'Product presentations & clinical workshops',
