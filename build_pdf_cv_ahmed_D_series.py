@@ -94,6 +94,61 @@ def photo_rect(c, x, y_top, side, radius=2.0 * mm, ring=None, ring_w=1.2,
     c.drawImage(path, x - 6 * mm, y_top - side - 6 * mm, width=box, height=box, mask='auto')
 
 
+def photo_img(c, x, y_top, w, h, radius=2.0 * mm, ring=None, ring_w=1.2,
+              shadow=None, src='source_photo.png'):
+    """The WHOLE portrait (suit, shoulders, background) inside a w x h frame.
+
+    The source is 912x1152, so a frame near that aspect shows the full photo
+    with no crop at all — used for the photo-forward D series.
+    """
+    S = 4
+    pad = 6 * mm
+    box = int(max(w, h) + 2 * pad)
+    im = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
+    pd = int(pad * S)
+
+    fx, fy, fw, fh = pd, pd + (box - 2 * pad) * S - h * S, w * S, h * S
+    fx, fy = pd, pd + int((box - 2 * pad) * S) - int(h * S)
+
+    if shadow:
+        dx, dy, blur, col = shadow
+        sh = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle(
+            [fx + dx * S, fy + dy * S, fx + fw + dx * S, fy + fh + dy * S],
+            radius=radius * S, fill=rgba(col))
+        from PIL import ImageFilter
+        im = PILImage.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(blur * S * 0.5)))
+
+    if ring is not None:
+        rg = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
+        ImageDraw.Draw(rg).rounded_rectangle(
+            [fx - ring_w * S, fy - ring_w * S, fx + fw + ring_w * S, fy + fh + ring_w * S],
+            radius=(radius + ring_w) * S, fill=rgba(ring))
+        im = PILImage.alpha_composite(im, rg)
+
+    src_im = PILImage.open(os.path.join(V.AS, 'ahmed', src)).convert('RGBA')
+    sw, sh_ = src_im.size
+    target = w / h
+    if sw / sh_ > target:                       # too wide -> crop sides
+        nw = int(sh_ * target)
+        src_im = src_im.crop(((sw - nw) // 2, 0, (sw - nw) // 2 + nw, sh_))
+    else:                                       # too tall -> crop top/bottom
+        nh = int(sw / target)
+        src_im = src_im.crop((0, 0, sw, nh))
+    src_im = src_im.resize((int(fw), int(fh)), PILImage.LANCZOS)
+
+    mask = PILImage.new('L', (int(fw), int(fh)), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, int(fw) - 1, int(fh) - 1],
+                                           radius=radius * S, fill=255)
+    layer = PILImage.new('RGBA', (box * S, box * S), (0, 0, 0, 0))
+    layer.paste(src_im, (int(fx), int(fy)), mask)
+    im = PILImage.alpha_composite(im, layer)
+
+    path = '/tmp/whole_ph_%d_%d_%d.png' % (int(w), int(h), int(x))
+    im.save(path)
+    c.drawImage(path, x - pad, y_top - box + pad, width=box, height=box, mask='auto')
+
+
 def photo_circle_at(c, cx, cy, r, ring=None, ring_w=1.8, shadow=(0, 3, 8, (15, 25, 35, 80))):
     V.photo_circle(c, cx, cy, r, ring=ring, ring_w=ring_w, shadow=shadow)
 
@@ -195,11 +250,12 @@ def build_D1(path):
     c.setFillColor(PAPER)
     c.rect(0, 0, W, H, stroke=0, fill=1)
 
-    top = H - 15 * mm
-    r = 13.0 * mm
-    photo_circle_at(c, M + r, top - r, r, ring=(255, 255, 255, 255), ring_w=1.4)
+    top = H - 14 * mm
+    ph_w, ph_h = 30.0 * mm, 34.0 * mm
+    photo_img(c, M, top, ph_w, ph_h, radius=1.8 * mm,
+              ring=(255, 255, 255, 255), ring_w=1.2, shadow=(0, 3, 7, (20, 30, 40, 80)))
 
-    nx = M + 2 * r + 8 * mm
+    nx = M + ph_w + 9 * mm
     c.setFont('LatoBk', 24)
     c.setFillColor(INK)
     c.drawString(nx, top - 10.5 * mm, NAME)
@@ -212,7 +268,7 @@ def build_D1(path):
     c.setFillColor(BODY)
     c.drawString(nx, top - 26.4 * mm, '  ·  '.join(CONTACT))
 
-    y = top - 31.5 * mm
+    y = top - ph_h - 4.2 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 5.6 * mm
@@ -271,15 +327,14 @@ def build_D2(path):
     c.setFillColor(INK)
     c.rect(0, 0, RAIL, H, stroke=0, fill=1)
 
-    side = 40 * mm
-    px = (RAIL - side) / 2
-    photo_rect(c, px, H - 17 * mm, side, radius=2.4 * mm,
-               ring=(255, 255, 255, 255), ring_w=1.2, shadow=(0, 4, 8, (0, 0, 0, 140)),
-               crop=(0.49, 0.40, 0.66))
+    ph_w, ph_h = 44.0 * mm, 52.0 * mm
+    px = (RAIL - ph_w) / 2
+    photo_img(c, px, H - 16 * mm, ph_w, ph_h, radius=2.2 * mm,
+              ring=(255, 255, 255, 255), ring_w=1.2, shadow=(0, 4, 8, (0, 0, 0, 140)))
 
     rx = 8 * mm
     rw = RAIL - 2 * rx
-    y = H - 17 * mm - side - 10 * mm
+    y = H - 16 * mm - ph_h - 9 * mm
 
     def rail_label(yy, text):
         tracked(c, rx, yy, text, 'LatoBd', 7.4, HexColor('#D08B6E'), 1.1)
@@ -382,17 +437,17 @@ def build_D3(path):
     c.rect(0, 0, W, H, stroke=0, fill=1)
 
     cx = W / 2.0
-    top = H - 11 * mm
-    r = 12.5 * mm
-    photo_circle_at(c, cx, top - r, r, ring=(255, 255, 255, 255), ring_w=1.4,
-                    shadow=(0, 3, 8, (20, 30, 40, 60)))
+    top = H - 10 * mm
+    ph_w, ph_h = 23.0 * mm, 29.0 * mm
+    photo_img(c, cx - ph_w / 2, top, ph_w, ph_h, radius=1.6 * mm,
+              ring=(255, 255, 255, 255), ring_w=1.2, shadow=(0, 3, 8, (20, 30, 40, 60)))
 
     c.setFont('LatoBk', 24)
     c.setFillColor(INK)
     tw = pdfmetrics.stringWidth(NAME, 'LatoBk', 24)
-    c.drawString(cx - tw / 2, top - 2 * r - 9.6 * mm, NAME)
+    c.drawString(cx - tw / 2, top - ph_h - 7.0 * mm, NAME)
 
-    y = top - 2 * r - 15.8 * mm
+    y = top - ph_h - 12.6 * mm
     tr = ROLE.upper()
     tw = sum(pdfmetrics.stringWidth(ch, 'LatoBd', 8.2) + 1.3 for ch in tr) - 1.3
     tracked(c, cx - tw / 2, y, tr, 'LatoBd', 8.2, RUST, 1.3)
@@ -459,12 +514,12 @@ def build_D4(path):
     c.setFillColor(CREAM)
     c.rect(0, H - BH, W, BH, stroke=0, fill=1)
 
-    side = 28 * mm
+    ph_w, ph_h = 25.0 * mm, 30.0 * mm
     px = M + 2 * mm
-    photo_rect(c, px, H - 6.0 * mm, side, radius=1.6 * mm,
-               ring=PAPER, ring_w=1.6, shadow=(0, 2, 6, (20, 30, 40, 55)))
+    photo_img(c, px, H - 6.0 * mm, ph_w, ph_h, radius=1.6 * mm,
+              ring=PAPER, ring_w=1.6, shadow=(0, 2, 6, (20, 30, 40, 55)))
 
-    nx = px + side + 9 * mm
+    nx = px + ph_w + 9 * mm
     c.setFont('LatoBk', 25)
     c.setFillColor(INK)
     c.drawString(nx, H - 15.8 * mm, NAME)
@@ -541,11 +596,12 @@ def build_D5(path):
     c.setFillColor(RUST)
     c.rect(0, H - BH - 1.2 * mm, W, 1.2 * mm, stroke=0, fill=1)
 
-    r = 16.0 * mm
-    photo_circle_at(c, M + 2 * mm + r, H - BH / 2.0, r,
-                    ring=(255, 255, 255, 255), ring_w=1.6, shadow=(0, 4, 8, (0, 0, 0, 130)))
+    ph_w, ph_h = 30.0 * mm, 36.0 * mm
+    photo_img(c, M + 2 * mm, H - (BH - ph_h) / 2.0, ph_w, ph_h,
+              radius=1.8 * mm, ring=(255, 255, 255, 255), ring_w=1.4,
+              shadow=(0, 4, 8, (0, 0, 0, 130)))
 
-    nx = M + 2 * mm + 2 * r + 9 * mm
+    nx = M + 2 * mm + ph_w + 9 * mm
     c.setFont('LatoBk', 26)
     c.setFillColor(PAPER)
     c.drawString(nx, H - 20.5 * mm, NAME)
