@@ -48,18 +48,18 @@ PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
 # ---------------- content: enriched with the hands-on work ----------------
-SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage across five branches. Works with patients, clinicians and branch teams; now seeking patient support and medical device sales roles.')
+SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage plus branch logistics across five branches. Trains new staff, patients and clinicians; now seeking patient support and medical device sales roles.')
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting, alarm explanation & fault handling',
     'Sleep & home-care devices — CPAP, BiPAP, ventilation, O2 concentrators',
     'Patient & clinician education — set-up, alarms, home use',
-    'Product demonstration & clinical presentation',
-    'Multi-branch field service & territory coverage',
+    'Training new engineers, patients and clinicians on the device range',
+    'Multi-branch field service & branch logistics',
     'Device programming — MED-EL MAESTRO',
     'Patient case follow-up, warranty & spare parts',
     'Online store — listings, pricing, order fulfilment',
-    'Complaint & fault reporting to manufacturers',
+    'Complaint & fault reporting with the device record',
 ]
 
 EXPERIENCE = [
@@ -71,7 +71,8 @@ EXPERIENCE = [
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
              "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-             "Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch's sales and implant surgery volumes, and spare parts for all five branches.",
+             "Trained new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
+             "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
          ]),
     dict(role='Technical Support Engineer',
          org='Respicare · Resmed & Philips devices', place='Sheraton, Cairo',
@@ -86,7 +87,7 @@ EXPERIENCE = [
          date='2013 — 2015',
          bullets=[
              'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
-             'Ran preventive maintenance visits and reported every fault and product complaint to the manufacturer, keeping the installed fleet working in Cairo.',
+             'Ran preventive maintenance visits and reported every fault and product complaint to the manufacturer with the device record, keeping the installed fleet working in Cairo.',
          ]),
     dict(role='Freelance & Self-employment',
          org='Own business', place='Egypt',
@@ -361,12 +362,12 @@ def build_D1(path):
     y = sect(c, M, y, 'EXPERIENCE', CW, before=2.4 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 0.6 * mm
+            y -= 0.3 * mm
         y = role_head(c, M, y, CW, job, role=10.2, after_date=3.5 * mm, after_role=3.4 * mm,
                       after_org=3.1 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.0, lead=3.45 * mm, gap=0.2 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.9, lead=3.4 * mm, gap=0.15 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=2.0 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=1.6 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -496,8 +497,8 @@ def build_D2(path):
         if i:
             y -= 1.2 * mm
         y = role_head(c, x, y, wid, job, role=10.4, org=8.6, place=7.9,
-                      after_date=3.7 * mm, after_role=3.6 * mm, after_org=3.3 * mm)
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.2, lead=3.7 * mm, gap=0.4 * mm)
+                      after_date=3.4 * mm, after_role=3.3 * mm, after_org=3.0 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=8.0, lead=3.55 * mm, gap=0.2 * mm)
 
     y = sect(c, x, y, 'TRAINING', wid, before=3.0 * mm)
     for title, where, when in TRAINING:
@@ -566,8 +567,8 @@ def build_D3(path):
     for i, job in enumerate(EXPERIENCE):
         if i:
             y -= 0.3 * mm
-        y = role_head(c, M, y, CW, job, role=9.8, after_date=3.0 * mm, after_role=2.9 * mm, after_org=2.9 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=7.8, lead=3.35 * mm, gap=0.2 * mm)
+        y = role_head(c, M, y, CW, job, role=9.7, after_date=2.8 * mm, after_role=2.7 * mm, after_org=2.7 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.7, lead=3.3 * mm, gap=0.15 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=1.5 * mm)
     for title, where, when in TRAINING:
@@ -750,7 +751,7 @@ def build_D5(path):
             c.setFillColor(MUTE)
             c.drawRightString(x + wid, y, job['place'])
         y -= 3.6 * mm
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.1, lead=3.55 * mm, gap=0.3 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=7.9, lead=3.45 * mm, gap=0.2 * mm)
         c.setStrokeColor(HAIR)
         c.setLineWidth(0.6)
         c.line(gutter_x, start + 1.8 * mm, gutter_x, y + 1.4 * mm)

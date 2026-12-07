@@ -34,7 +34,7 @@ ROLE2 = 'Patient Support  ·  Device Education  ·  Technical Sales'
 CONTACT = ('Egypt & Saudi Arabia  ·  Saudi iqama — transferable  ·  '
            '+20 107 033 0835  ·  +966 59 397 8698  ·  ahmedlasheenrespicare@gmail.com')
 
-SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage across five branches. Works with patients, clinicians and branch teams; now seeking patient support and medical device sales roles.')
+SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage plus branch logistics across five branches. Trains new staff, patients and clinicians; now seeking patient support and medical device sales roles.')
 EXPERIENCE = [
     ('2020 — 2024', 'Technical Support Engineer',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
@@ -42,7 +42,8 @@ EXPERIENCE = [
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         "Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch's sales and implant surgery volumes, and spare parts for all five branches.",
+         "Trained new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
+         "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
@@ -53,7 +54,7 @@ EXPERIENCE = [
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Resmed agency', 'Nasr City, Cairo', [
          'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
-         'Ran preventive maintenance visits and reported every fault and product complaint to the manufacturer, keeping the installed fleet working in Cairo.',
+         'Ran preventive maintenance visits and reported every fault and product complaint to the manufacturer with the device record, keeping the installed fleet working in Cairo.',
      ]),
     ('2019 — 2020  ·  2024 — PRESENT', 'Freelance & Self-employment',
      'Own business', 'Egypt', [
@@ -74,12 +75,12 @@ SKILLS = [
     'Troubleshooting, alarm explanation & fault handling',
     'Sleep & home-care devices — CPAP, BiPAP, ventilation, O2 concentrators',
     'Patient & clinician education — set-up, alarms, home use',
-    'Product demonstration & clinical presentation',
-    'Multi-branch field service & territory coverage',
+    'Training new engineers, patients and clinicians on the device range',
+    'Multi-branch field service & branch logistics',
     'Device programming — MED-EL MAESTRO',
     'Patient case follow-up, warranty & spare parts',
     'Online store — listings, pricing, order fulfilment',
-    'Complaint & fault reporting to manufacturers',
+    'Complaint & fault reporting with the device record',
 ]
 
 EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
