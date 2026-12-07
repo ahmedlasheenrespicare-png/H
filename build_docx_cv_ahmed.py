@@ -44,6 +44,12 @@ EXPERIENCE = [
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
          "Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch's sales and implant surgery volumes, and spare parts for all five branches.",
      ]),
+    ('2015 — 2019', 'Technical Support Engineer',
+     'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
+         "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
+         "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
+         'Supported stepping patients down from ICU to a standard room once stable, freeing critical-care beds; also covered the Alexandria branch for six months.',
+     ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Resmed agency', 'Nasr City, Cairo', [
          'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
