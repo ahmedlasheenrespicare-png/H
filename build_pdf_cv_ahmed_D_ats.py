@@ -101,10 +101,10 @@ def build(path):
     c.drawString(ML, y, C.ROLE2)
     y -= 5.0 * mm
 
-    c.setFont('R', 9.0)
+    c.setFont('R', 8.2)
     c.setFillColor(BODY)
     c.drawString(ML, y, C.CONTACT)
-    y -= 3.0 * mm
+    y -= 4.6 * mm
     c.setStrokeColor(RULE)
     c.setLineWidth(0.8)
     c.line(ML, y, ML + CW, y)
