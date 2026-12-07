@@ -111,7 +111,7 @@ def build(path):
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=8.4, lead=3.95 * mm, after=0.0 * mm)
+    line(C.SUMMARY, size=8.4, lead=3.9 * mm, after=0.0 * mm)
 
     # ---------- experience ----------
     label('EXPERIENCE', gap_before=2.2 * mm)
@@ -127,12 +127,12 @@ def build(path):
         t.textOut(date)
         c.drawText(t)
         c.restoreState()
-        y -= 4.2 * mm
+        y -= 4.0 * mm
 
-        c.setFont('B', 10.8)
+        c.setFont('B', 10.5)
         c.setFillColor(INK)
         c.drawString(ML, y, role)
-        y -= 4.3 * mm
+        y -= 4.1 * mm
 
         c.setFont('R', 9.0)
         c.setFillColor(BODY)
@@ -148,11 +148,11 @@ def build(path):
             c.setFillColor(BODY)
             c.drawString(ML, y, '•')
             for k, ln in enumerate(lines):
-                c.drawString(ML + 4.2 * mm, y - k * 3.85 * mm, ln)
-            y -= len(lines) * 3.85 * mm + 0.8 * mm
+                c.drawString(ML + 4.2 * mm, y - k * 3.8 * mm, ln)
+            y -= len(lines) * 3.8 * mm + 0.7 * mm
 
     # ---------- training ----------
-    label('TRAINING', gap_before=2.2 * mm)
+    label('TRAINING', gap_before=2.0 * mm)
     for date, title, where in C.TRAINING:
         c.setFont('R', 9.8)
         c.setFillColor(INK)
@@ -167,7 +167,7 @@ def build(path):
         y -= 4.4 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=2.0 * mm)
+    label('CORE SKILLS', gap_before=1.9 * mm)
     half = (len(C.SKILLS) + 1) // 2
     for row in range(half):
         c.setFont('R', 9.2)
@@ -179,7 +179,7 @@ def build(path):
 
     # ---------- education / languages / interests ----------
     for head, lines in (C.EDU, C.LANGS, C.INTERESTS):
-        label(head, gap_before=1.8 * mm)
+        label(head, gap_before=1.7 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.5 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)

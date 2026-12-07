@@ -60,7 +60,7 @@ SKILLS = [
 
 EXPERIENCE = [
     dict(role='Senior Engineer — Service & Repair',
-         org='Attieh Medico · MED-EL agency', place='Riyadh, Saudi Arabia',
+         org='Attieh Medico · MED-EL agency', place='Riyadh head office',
          date='2020 — Present',
          bullets=[
              'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the separate parts, how they assemble, and how to keep the device in use and in storage.',
@@ -71,15 +71,16 @@ EXPERIENCE = [
              "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
          ]),
     dict(role='Technical Support Engineer',
-         org='Respicare · Sleep medicine & home-care ventilation', place='Resmed & Philips devices',
+         org='Respicare · Resmed & Philips devices', place='Sheraton, Cairo',
          date='2015 — 2019',
          bullets=[
              "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
              "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
              'Supported stepping patients down from ICU to a standard room once stable on our ventilator, freeing critical-care beds.',
+             "Covered the company's Alexandria branch for a six-month assignment, handling installation, training and service calls there.",
          ]),
     dict(role='Technical Support Engineer',
-         org='Egycare · Sleep medicine & home-care ventilation', place='Resmed agency',
+         org='Egycare · Resmed agency', place='Nasr City, Cairo',
          date='2013 — 2015',
          bullets=[
              'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
@@ -342,7 +343,7 @@ def build_D1(path):
             y -= 2.0 * mm
         y = role_head(c, M, y, CW, job, role=10.4, after_date=3.9 * mm, after_role=3.8 * mm,
                       after_org=2.7 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.4, lead=3.9 * mm, gap=0.6 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.4, lead=3.85 * mm, gap=0.55 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=2.8 * mm)
     for title, where, when in TRAINING:
@@ -461,12 +462,12 @@ def build_D2(path):
     y = sect(c, x, y, 'EXPERIENCE', wid, before=3.4 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 2.4 * mm
+            y -= 1.8 * mm
         y = role_head(c, x, y, wid, job, role=10.7, org=8.7, place=8.0,
                       after_date=4.2 * mm, after_role=4.1 * mm, after_org=3.0 * mm)
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.6, lead=4.0 * mm, gap=0.9 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=8.5, lead=3.9 * mm, gap=0.7 * mm)
 
-    y = sect(c, x, y, 'TRAINING', wid, before=3.4 * mm)
+    y = sect(c, x, y, 'TRAINING', wid, before=3.0 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.4)
         c.setFillColor(INK)
