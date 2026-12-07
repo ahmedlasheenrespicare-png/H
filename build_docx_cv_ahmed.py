@@ -41,7 +41,7 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
            'branches.')
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
-     'Attieh Medico · MED-EL agency', 'Riyadh, Saudi Arabia', [
+     'Attieh Medico · MED-EL agency', 'Riyadh head office', [
          'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the separate parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients and file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
@@ -50,7 +50,7 @@ EXPERIENCE = [
          "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
-     'Respicare · Sleep medicine & home-care ventilation', 'Resmed & Philips devices', [
+     'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
          "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, "
          'hospital wards and intensive care, plus portable oxygen units — then trained patients, '
          'nurses and physicians on set-up, what each alarm means and how to respond.',
@@ -58,9 +58,11 @@ EXPERIENCE = [
          'in-service workshops and hospital visits.',
          'Supported stepping patients down from ICU to a standard room once stable on our '
          'ventilator, freeing critical-care beds.',
+         "Covered the company's Alexandria branch for a six-month assignment, handling "
+         'installation, training and service calls there.',
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
-     'Egycare · Sleep medicine & home-care ventilation', 'Resmed agency', [
+     'Egycare · Resmed agency', 'Nasr City, Cairo', [
          'Installed, set up and serviced respiratory-care equipment in homes and hospitals, '
          'including ICU installations.',
          'Carried out preventive maintenance and fault reporting through the whole device life cycle.',
