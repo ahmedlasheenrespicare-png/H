@@ -36,39 +36,39 @@ CONTACT = 'Riyadh, Saudi Arabia   ·   055 856 7351   ·   ahmedlasheenrespicare
 SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
            'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
            "commissions equipment in patients' homes, hospital wards and intensive care, then trains "
-           'patients, nurses and physicians on set-up, alarms and fault handling — from first-line '
-           'technical calls to maintenance to manufacturer specifications.')
+           'patients, nurses and physicians on set-up, alarms and fault handling.')
 
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh, Saudi Arabia', [
-         'Lead service and repair of MED-EL cochlear-implant systems — diagnostics, troubleshooting and '
-         'maintenance to manufacturer specifications.',
-         'Run technical service visits and support calls for hospitals, clinics and audiology centres, '
-         'keeping device downtime to a minimum.',
-         'Report issues with clear technical information and recommended solutions, following every '
-         'case through to a verified fix.',
-         'Manage stock and spare parts, arranging loaner and replacement units to meet end-user demand, '
-         'and train medical staff on device handling.',
+         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through '
+         'the separate parts, how they assemble, and how to keep the device in use and in storage.',
+         "Diagnose returned processors, replace the failed part and settle warranty status per "
+         "device — charged or covered per the manufacturer's record.",
+         "Collect failed parts from all patients, file the manufacturer's service sheet for each, "
+         'and return repaired units to our exchange pool.',
+         'Set spare-device and parts stock so patients are covered during the manufacturer repair '
+         'cycle, which can take up to three months.',
+         'Run the Riyadh head-office branch: branches call in for troubleshooting, route service '
+         'sheets through this office to the manufacturer and receive repaired units back.',
+         'Order and distribute accessories, spare parts and exchange units across all branches, '
+         "forecasting from each branch's sales and new implant surgeries.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Sleep medicine & home-care ventilation', 'Resmed & Philips devices', [
          "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, "
-         'hospital wards and intensive care, plus portable oxygen units for patients with low blood '
-         'oxygen.',
-         'Trained patients, nurses and physicians on device set-up and daily use, what each alarm '
-         'means and how to respond to it.',
-         "Presented the company's sleep and critical-care ventilation range to doctors at in-service "
-         'workshops and hospital visits.',
+         'hospital wards and intensive care, plus portable oxygen units — then trained patients, '
+         'nurses and physicians on set-up, what each alarm means and how to respond.',
+         "Presented the company's sleep and critical-care ventilation range to doctors at "
+         'in-service workshops and hospital visits.',
          'Supported stepping patients down from ICU to a standard room once stable on our '
          'ventilator, freeing critical-care beds.',
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Sleep medicine & home-care ventilation', 'Resmed agency', [
-         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including '
-         'ICU installations.',
-         'Performed preventive maintenance and fault reporting, supporting end-users through the whole '
-         'device life cycle.',
+         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, '
+         'including ICU installations.',
+         'Carried out preventive maintenance and fault reporting through the whole device life cycle.',
      ]),
 ]
 
@@ -85,9 +85,9 @@ SKILLS = [
     'Technical support & service calls',
     'Patient, nurse & physician device training',
     'Alarm explanation & on-site fault handling',
+    'Warranty handling & service documentation',
+    'Spare-parts planning across branches',
     'Product presentations & clinical workshops',
-    'Fault reporting & clear documentation',
-    'Stock & spare-parts management',
     'Planning, organisation & leadership',
 ]
 

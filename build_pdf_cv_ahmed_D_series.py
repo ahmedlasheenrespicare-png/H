@@ -42,46 +42,48 @@ CREAM = HexColor('#F2F1EC')
 # ---------------- content: enriched with the hands-on work ----------------
 SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
            'sleep-medicine, home-care ventilation and cochlear-implant systems. Installs and '
-           'commissions equipment in patients\' homes, hospital wards and intensive care, then '
-           'trains patients, nurses and physicians on set-up, alarms and fault handling — from '
-           'first-line technical calls to maintenance to manufacturer specifications.')
+           "commissions equipment in patients' homes, hospital wards and intensive care, then trains "
+           'patients, nurses and physicians on set-up, alarms and fault handling.')
+
+SKILLS = [
+    'Installation & commissioning — home, ward, ICU',
+    'Troubleshooting & fault diagnosis',
+    'Preventive maintenance to manufacturer specs',
+    'Technical support & service calls',
+    'Patient, nurse & physician device training',
+    'Alarm explanation & on-site fault handling',
+    'Warranty handling & service documentation',
+    'Spare-parts planning across branches',
+    'Product presentations & clinical workshops',
+    'Planning, organisation & leadership',
+]
 
 EXPERIENCE = [
     dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh, Saudi Arabia',
          date='2020 — Present',
          bullets=[
-             'Lead service and repair of MED-EL cochlear-implant systems — diagnostics, '
-             'troubleshooting and maintenance to manufacturer specifications.',
-             'Run technical service visits and support calls for hospitals, clinics and audiology '
-             'centres, keeping device downtime to a minimum.',
-             'Report issues with clear technical information and recommended solutions, following '
-             'every case through to a verified fix.',
-             'Manage stock and spare parts, arranging loaner and replacement units to meet end-user '
-             'demand, and train medical staff on device handling.',
+             'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the separate parts, how they assemble, and how to keep the device in use and in storage.',
+             "Diagnose returned processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
+             "Collect failed parts from all patients, file the manufacturer's service sheet for each, and return repaired units to our exchange pool.",
+             'Set spare-device and parts stock so patients are covered during the manufacturer repair cycle, which can take up to three months.',
+             'Run the Riyadh head-office branch: branches call in for troubleshooting, route service sheets through this office to the manufacturer and receive repaired units back.',
+             "Order and distribute accessories, spare parts and exchange units across all branches, forecasting from each branch's sales and new implant surgeries.",
          ]),
     dict(role='Technical Support Engineer',
          org='Respicare · Sleep medicine & home-care ventilation', place='Resmed & Philips devices',
          date='2015 — 2019',
          bullets=[
-             'Installed and commissioned CPAP, BiPAP and home-care ventilation in patients\' homes, '
-             'hospital wards and intensive care, plus portable oxygen units for patients with low '
-             'blood oxygen.',
-             'Trained patients, nurses and physicians on device set-up and daily use, what each '
-             'alarm means and how to respond to it.',
-             'Presented the company\'s sleep and critical-care ventilation range to doctors at '
-             'in-service workshops and hospital visits.',
-             'Supported stepping patients down from ICU to a standard room once stable on our '
-             'ventilator, freeing critical-care beds.',
+             "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
+             "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
+             'Supported stepping patients down from ICU to a standard room once stable on our ventilator, freeing critical-care beds.',
          ]),
     dict(role='Technical Support Engineer',
          org='Egycare · Sleep medicine & home-care ventilation', place='Resmed agency',
          date='2013 — 2015',
          bullets=[
-             'Installed, set up and serviced respiratory-care equipment in homes and hospitals, '
-             'including ICU installations.',
-             'Performed preventive maintenance and fault reporting, supporting end-users through the '
-             'whole device life cycle.',
+             'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations.',
+             'Carried out preventive maintenance and fault reporting through the whole device life cycle.',
          ]),
 ]
 
@@ -454,17 +456,17 @@ def build_D2(path):
     rule(c, x, y, x + wid, RULE, 0.9)
     y -= 5.6 * mm
 
-    y = body_text(c, x, y, wid, SUMMARY, size=9.2, lead=4.4 * mm, after=1.2 * mm)
+    y = body_text(c, x, y, wid, SUMMARY, size=8.7, lead=4.05 * mm, after=0.4 * mm)
 
-    y = sect(c, x, y, 'EXPERIENCE', wid, before=5.0 * mm)
+    y = sect(c, x, y, 'EXPERIENCE', wid, before=3.4 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 3.0 * mm
-        y = role_head(c, x, y, wid, job, role=11.3, org=9.0, place=8.2,
-                      after_date=4.7 * mm, after_role=4.6 * mm, after_org=3.6 * mm)
-        y = bullet_list(c, x, y, wid, job['bullets'], size=9.1, lead=4.4 * mm, gap=1.6 * mm)
+            y -= 2.4 * mm
+        y = role_head(c, x, y, wid, job, role=10.7, org=8.7, place=8.0,
+                      after_date=4.2 * mm, after_role=4.1 * mm, after_org=3.0 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=8.6, lead=4.0 * mm, gap=0.9 * mm)
 
-    y = sect(c, x, y, 'TRAINING', wid, before=5.0 * mm)
+    y = sect(c, x, y, 'TRAINING', wid, before=3.4 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.4)
         c.setFillColor(INK)
@@ -474,9 +476,9 @@ def build_D2(path):
         c.setFont('LatoR', 8.4)
         c.setFillColor(MUTE)
         c.drawString(x, y, where)
-        y -= 4.9 * mm
+        y -= 4.4 * mm
 
-    y = sect(c, x, y, 'EDUCATION', wid, before=4.2 * mm)
+    y = sect(c, x, y, 'EDUCATION', wid, before=3.0 * mm)
     c.setFont('LatoR', 9.4)
     c.setFillColor(INK)
     c.drawString(x, y, "%s — %s" % (EDU[0], EDU[3]))
@@ -523,17 +525,16 @@ def build_D3(path):
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 4.6 * mm
-    y = body_text(c, M, y, CW, SUMMARY, size=9.0, lead=4.25 * mm, after=0.4 * mm)
+    y = body_text(c, M, y, CW, SUMMARY, size=8.6, lead=4.0 * mm, after=0.2 * mm)
 
-    y = sect(c, M, y, 'EXPERIENCE', CW, before=3.2 * mm)
+    y = sect(c, M, y, 'EXPERIENCE', CW, before=2.6 * mm)
     for i, job in enumerate(EXPERIENCE):
         if i:
-            y -= 2.6 * mm
-        y = role_head(c, M, y, CW, job, role=10.9, after_date=4.3 * mm, after_role=4.2 * mm,
-                      after_org=3.2 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.9, lead=4.2 * mm, gap=1.0 * mm)
+            y -= 2.1 * mm
+        y = role_head(c, M, y, CW, job, role=10.5, after_date=4.0 * mm, after_role=3.9 * mm, after_org=2.8 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=8.5, lead=3.95 * mm, gap=0.7 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=3.2 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=2.6 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -543,18 +544,18 @@ def build_D3(path):
         c.setFont('LatoR', 8.4)
         c.setFillColor(MUTE)
         c.drawString(M, y, where)
-        y -= 4.2 * mm
+        y -= 3.9 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.8 * mm)
-    y = skills_two_col(c, M, y, CW, size=8.9, lead=4.3 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=2.2 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.5, lead=4.0 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=2.6 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=2.1 * mm)
     c.setFont('LatoR', 9.6)
     c.setFillColor(INK)
     c.drawString(M, y, "%s — %s   ·   %s, %s" % (EDU[0], EDU[3], EDU[1], EDU[2]))
     y -= 5.2 * mm
 
-    y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=2.2 * mm)
+    y = sect(c, M, y, 'LANGUAGES  ·  INTERESTS', CW, before=1.9 * mm)
     c.setFont('LatoR', 9.0)
     c.setFillColor(BODY)
     c.drawString(M, y, 'Arabic — Excellent   ·   English — Excellent   ·   ' + '  ·  '.join(INTERESTS))
