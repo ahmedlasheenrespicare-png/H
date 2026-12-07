@@ -86,7 +86,8 @@ EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
                      'Systems & Bio-medical Engineering, Cairo University'])
 LANGS = ('LANGUAGES', ['Arabic — Excellent   ·   English — Excellent'])
 MILITARY = ('MILITARY SERVICE', ['Egyptian Armed Forces — one year of service, completed'])
-REGISTRATION = ('REGISTRATION', ['Saudi Council of Engineers — member while in Riyadh'])
+REGISTRATION = ('REGISTRATION', ['Egyptian Engineers Syndicate — member   ·   '
+                                 'Saudi Council of Engineers — member while in Riyadh'])
 INTERESTS = ('INTERESTS', ['Football  ·  Travelling  ·  Driving licence'])
 
 
