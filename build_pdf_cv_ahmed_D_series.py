@@ -31,8 +31,9 @@ from build_pdf_cv_ahmed_variants import (
 ROLE2 = 'Service  ·  Repair  ·  Technical Sales Support'
 
 LANG_LINE = 'Arabic — Excellent   ·   English — Excellent'
-REG_LINE = ('Egyptian Armed Forces — one year   ·   '
+REG_LINE = ('Egyptian Engineers Syndicate — member   ·   '
             'Saudi Council of Engineers — member while in Riyadh')
+MIL_LINE = 'Military service — completed one year (Egypt)'
 LOC_LINE = 'Egypt & Saudi Arabia  ·  Saudi iqama — transferable'
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -390,8 +391,10 @@ def build_D1(path):
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
-    y -= 3.9 * mm
+    y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
+    y -= 3.7 * mm
+    c.drawString(M, y, MIL_LINE)
     finish(c, y, path, 'D1')
 
 
@@ -460,8 +463,9 @@ def build_D2(path):
     y -= 2.4 * mm
 
     y = rail_label(y, 'REGISTRATION')
-    rail_line(y, 'Saudi Council of Engineers — member while in Riyadh', 7.8, lead=3.7 * mm)
-    rail_line(y, 'Military service — completed one year (Egypt)', 7.8, lead=3.7 * mm)
+    y = rail_line(y, 'Egyptian Engineers Syndicate', 7.8, lead=3.6 * mm)
+    y = rail_line(y, 'Saudi Council of Engineers — while in Riyadh', 7.8, lead=3.6 * mm)
+    y = rail_line(y, 'Military service — one year (Egypt)', 7.8, lead=3.6 * mm)
 
     # ---- main column
     x = RAIL + 12 * mm
@@ -558,10 +562,10 @@ def build_D3(path):
     for i, job in enumerate(EXPERIENCE):
         if i:
             y -= 0.3 * mm
-        y = role_head(c, M, y, CW, job, role=9.7, after_date=2.7 * mm, after_role=2.6 * mm, after_org=2.6 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=7.8, lead=3.4 * mm, gap=0.2 * mm)
+        y = role_head(c, M, y, CW, job, role=9.6, after_date=2.6 * mm, after_role=2.5 * mm, after_org=2.5 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.7, lead=3.35 * mm, gap=0.15 * mm)
 
-    y = sect(c, M, y, 'TRAINING', CW, before=1.8 * mm)
+    y = sect(c, M, y, 'TRAINING', CW, before=1.5 * mm)
     for title, where, when in TRAINING:
         c.setFont('LatoR', 9.6)
         c.setFillColor(INK)
@@ -573,7 +577,7 @@ def build_D3(path):
         c.drawString(M, y, where)
         y -= 3.9 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.8 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.5 * mm)
     y = skills_two_col(c, M, y, CW, size=8.1, lead=3.7 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=2.1 * mm)
@@ -586,8 +590,10 @@ def build_D3(path):
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
-    y -= 3.9 * mm
+    y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
+    y -= 3.7 * mm
+    c.drawString(M, y, MIL_LINE)
     finish(c, y, path, 'D3')
 
 
@@ -667,8 +673,10 @@ def build_D4(path):
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
-    y -= 3.9 * mm
+    y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
+    y -= 3.7 * mm
+    c.drawString(M, y, MIL_LINE)
     finish(c, y, path, 'D4')
 
 
@@ -765,9 +773,9 @@ def build_D5(path):
     y = sect(c, M, y, 'REGISTRATION', CW, before=1.8 * mm)
     c.setFont('LatoR', 8.5)
     c.setFillColor(BODY)
-    c.drawString(M, y, 'Saudi Council of Engineers — member while in Riyadh')
+    c.drawString(M, y, 'Egyptian Engineers Syndicate  ·  Saudi Council of Engineers — while in Riyadh')
     y -= 3.8 * mm
-    c.drawString(M, y, 'Military service — completed one year (Egypt)')
+    c.drawString(M, y, MIL_LINE)
     y -= 3.8 * mm
 
     y = sect(c, M, y, 'INTERESTS', CW, before=2.0 * mm)
