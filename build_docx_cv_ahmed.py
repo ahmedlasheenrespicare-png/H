@@ -30,19 +30,15 @@ FONT = 'Calibri'
 # ---------------- content ----------------
 NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
-ROLE2 = 'Service  ·  Repair  ·  Technical Support'
+ROLE2 = 'Service  ·  Repair  ·  Technical Sales Support'
 CONTACT = ('Cairo, Egypt   ·   +20 107 033 0835   ·   +966 59 397 8698   ·   '
            'ahmedlasheenrespicare@gmail.com   ·   streammasterstore.com')
 
-SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
-           'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
-           'processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Trains patients, nurses and '
-           'physicians, and coordinates warranty, spare parts and service flow across five '
-           'branches.')
+SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant processors (RONDO, SONNET, OPUS 2) in MED-EL MAESTRO. Presents device ranges to clinicians, runs warranty, spare parts and service flow across five branches, and sells online through his own store. Now moving into medical device sales.')
 EXPERIENCE = [
-    ('2024 — PRESENT', 'Freelance — Digital Products & Web',
+    ('2024 — PRESENT', 'Online Store — Digital Products',
      'Stream Master Store · Self-employed', 'Egypt', [
-         'Built the Stream Master Store website myself and now run it — an online store selling digital products.',
+         'Bought stock, priced it, wrote the listings and handle orders and customer support for an online store selling digital products — built and now run the website.',
      ]),
     ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
@@ -50,7 +46,7 @@ EXPERIENCE = [
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — troubleshooting, service sheets to the manufacturer, and accessories and spare parts for all five branches.',
+         'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — order taking, forecasting demand from each branch\'s sales and implant surgery volumes, and spare parts for all five branches.',
      ]),
     ('2019 — 2020', 'Self-employed — Home Oxygen Rental',
      'Own business', 'Cairo, Egypt', [
@@ -77,10 +73,10 @@ TRAINING = [
 
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
-    'Troubleshooting & fault diagnosis',
+    'Troubleshooting, alarm explanation & fault handling',
     'Preventive maintenance to manufacturer specs',
     'Patient, nurse & physician device training',
-    'Alarm explanation & on-site fault handling',
+    'Product demonstration & clinical presentation',
     'Device programming — MED-EL MAESTRO',
     'Warranty handling & spare-parts planning',
     'Service documentation & technical reporting',
