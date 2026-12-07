@@ -42,30 +42,28 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
-         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the separate parts, how they assemble, and how to keep the device in use and in storage.',
+         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
-         "Collect failed parts from all patients and file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
+         "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
          'Run the Riyadh head office: the Jeddah, Abha, Khobar and Buraidah branches call in for troubleshooting and send their service sheets through this office to the manufacturer.',
          "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
      ]),
+    ('2019 — 2020', 'Self-employed — Home Oxygen Rental',
+     'Own business', 'Cairo, Egypt', [
+         'Bought home oxygen concentrators and rented them to patients with chronic low blood oxygen — delivery, set-up and user training.',
+         'Kept units serviced and swapped faulty ones so patients always had a working device.',
+     ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
-         "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, "
-         'hospital wards and intensive care, plus portable oxygen units — then trained patients, '
-         'nurses and physicians on set-up, what each alarm means and how to respond.',
-         "Presented the company's sleep and critical-care ventilation range to doctors at "
-         'in-service workshops and hospital visits.',
-         'Supported stepping patients down from ICU to a standard room once stable on our '
-         'ventilator, freeing critical-care beds.',
-         "Covered the company's Alexandria branch for a six-month assignment, handling "
-         'installation, training and service calls there.',
+         "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
+         "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
+         'Supported stepping patients down from ICU to a standard room once stable on our ventilator, freeing critical-care beds.',
+         'Covered the Alexandria branch for a six-month assignment.',
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Resmed agency', 'Nasr City, Cairo', [
-         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, '
-         'including ICU installations.',
-         'Carried out preventive maintenance and fault reporting through the whole device life cycle.',
+         'Installed, set up and serviced respiratory-care equipment in homes and hospitals, including ICU installations, plus preventive maintenance and fault reporting.',
      ]),
 ]
 
@@ -79,14 +77,11 @@ SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting & fault diagnosis',
     'Preventive maintenance to manufacturer specs',
-    'Technical support & service calls',
     'Patient, nurse & physician device training',
     'Alarm explanation & on-site fault handling',
     'Device programming — MED-EL MAESTRO',
-    'Warranty handling & service documentation',
-    'Spare-parts planning across branches',
-    'Product presentations & clinical workshops',
-    'Planning, organisation & leadership',
+    'Warranty handling & spare-parts planning',
+    'Service documentation & technical reporting',
 ]
 
 EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
