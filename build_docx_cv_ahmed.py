@@ -1,0 +1,260 @@
+"""
+Editable Word version of Ahmed Lashin's CV, following design D (minimal).
+
+Design D's language — ink text, rust section labels, a date line above every
+role, thin rules — but written as one flat column with NO tables, NO text
+boxes and NO images that carry information, so it stays friendly to applicant
+tracking systems and is easy to edit.
+
+Output: Ahmed_Lashin_CV_D_ATS.docx  (A4, one page)
+"""
+import os
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.section import WD_SECTION
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt, RGBColor
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+INK = RGBColor(0x15, 0x20, 0x2B)
+BODY = RGBColor(0x44, 0x51, 0x5C)
+RUST = RGBColor(0xA9, 0x50, 0x2F)
+MUTE = RGBColor(0x8B, 0x97, 0xA1)
+RULE = 'C9CFD4'
+HAIR = 'E2E6E9'
+
+FONT = 'Calibri'
+
+# ---------------- content ----------------
+NAME = 'Ahmed Lashin'
+ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
+ROLE2 = 'Service  ·  Repair  ·  Technical Support'
+CONTACT = 'Riyadh, Saudi Arabia   ·   055 856 7351   ·   ahmedlasheenrespicare@gmail.com'
+
+SUMMARY = ('Biomedical engineer with more than a decade in technical support, service and repair of '
+           'sleep-medicine, home-care ventilation and cochlear-implant systems. Works closely with '
+           'end-users to assess requirements and deliver a high-quality customer experience — from '
+           'first-line technical calls to maintenance to manufacturer specifications.')
+
+EXPERIENCE = [
+    ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
+     'Attieh Medico · MED-EL agency', 'Riyadh, Saudi Arabia', [
+         'Lead service and repair of MED-EL cochlear-implant systems — diagnostics, troubleshooting and '
+         'maintenance to manufacturer specifications.',
+         'Run technical service visits and support calls for hospitals, clinics and audiology centres, '
+         'keeping device downtime to a minimum.',
+         'Report issues with clear technical information and recommended solutions, following every '
+         'case through to a verified fix.',
+         'Manage stock and spare parts, arranging loaner and replacement units to meet end-user demand, '
+         'and train medical staff on device handling.',
+     ]),
+    ('2015 — 2019', 'Technical Support Engineer',
+     'Respicare · Sleep medicine & home-care ventilation', 'Resmed & Philips devices', [
+         'Supported CPAP, BiPAP and home-care ventilation devices — installation, set-up, patient '
+         'follow-up and technical call handling.',
+         'Gathered business requirements from clients with detailed data analysis, turning clinical '
+         'needs into the right device configuration.',
+         'Built lasting relationships with hospitals, distributors and patients, backed by accurate '
+         'spare-parts knowledge.',
+     ]),
+    ('2013 — 2015', 'Technical Support Engineer',
+     'Egycare · Sleep medicine & home-care ventilation', 'Resmed agency', [
+         'Delivered technical support and field service for respiratory-care equipment across Egypt.',
+         'Performed preventive maintenance and fault reporting, supporting end-users through the whole '
+         'device life cycle.',
+     ]),
+]
+
+TRAINING = [
+    ('JUNE 2022', 'MED-EL Technical Training', 'MED-EL Middle East · Dubai, UAE'),
+    ('JAN 2021', 'CI Audiology Workshop', 'Mövenpick Hotel · Jeddah'),
+    ('OCT 2023', 'MED-EL Technical Online Training', 'Remote'),
+]
+
+SKILLS = [
+    'Critical thinking & troubleshooting',
+    'Requirements gathering & data analysis',
+    'Technical support & service calls',
+    'Maintenance to manufacturer specifications',
+    'Customer relationship management',
+    'Fault reporting & clear documentation',
+    'Stock & spare-parts management',
+    'Loaner & replacement coordination',
+    'Planning, organisation & leadership',
+    'Training for medical professionals',
+]
+
+EDU = ('EDUCATION', ["Bachelor's Degree — 2013",
+                     'Systems & Bio-medical Engineering, Cairo University'])
+LANGS = ('LANGUAGES', ['Arabic — Excellent   ·   English — Excellent'])
+INTERESTS = ('INTERESTS', ['Football  ·  Travelling  ·  Driving licence'])
+
+
+# ---------------- helpers ----------------
+def set_font(run, size=10, bold=False, color=BODY, caps=False, spacing=None, italic=False):
+    run.font.name = FONT
+    run.font.size = Pt(size)
+    run.font.bold = bold
+    run.font.italic = italic
+    run.font.color.rgb = color
+    run.font.all_caps = caps
+    rpr = run._element.get_or_add_rPr()
+    rfonts = rpr.find(qn('w:rFonts'))
+    if rfonts is None:
+        rfonts = OxmlElement('w:rFonts')
+        rpr.append(rfonts)
+    for attr in ('w:ascii', 'w:hAnsi', 'w:cs'):
+        rfonts.set(qn(attr), FONT)
+    if spacing:
+        sp = OxmlElement('w:spacing')
+        sp.set(qn('w:val'), str(int(spacing * 20)))
+        rpr.append(sp)
+
+
+def spacing_after(p, mm):
+    p.paragraph_format.space_after = Mm(mm)
+    p.paragraph_format.space_before = Mm(0)
+
+
+def para(doc, before=0.0, after=0.0, align=None, keep=False):
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    pf.space_before = Mm(before)
+    pf.space_after = Mm(after)
+    pf.line_spacing = 1.0
+    if align is not None:
+        p.alignment = align
+    if keep:
+        pf.keep_with_next = True
+    return p
+
+
+def bottom_border(p, color=HAIR, size=6, space=2):
+    ppr = p._p.get_or_add_pPr()
+    borders = OxmlElement('w:pBdr')
+    bottom = OxmlElement('w:bottom')
+    bottom.set(qn('w:val'), 'single')
+    bottom.set(qn('w:sz'), str(size))
+    bottom.set(qn('w:space'), str(space))
+    bottom.set(qn('w:color'), color)
+    borders.append(bottom)
+    ppr.append(borders)
+
+
+def section_label(doc, text, before=4.0, after=1.3, top_rule=False):
+    p = para(doc, before=before, after=after, keep=True)
+    set_font(p.add_run(text), size=8, bold=True, color=RUST, spacing=0.9)
+    bottom_border(p, color=RULE if top_rule else HAIR, size=6, space=3)
+    return p
+
+
+def add_tab_right(p, pos_mm):
+    p.paragraph_format.tab_stops.add_tab_stop(Mm(pos_mm), WD_TAB_ALIGNMENT.RIGHT)
+
+
+# =====================================================================
+def build(path):
+    doc = Document()
+
+    # page: A4, 15 mm margins
+    s = doc.sections[0]
+    s.page_width = Mm(210)
+    s.page_height = Mm(297)
+    for attr in ('top_margin', 'bottom_margin'):
+        setattr(s, attr, Mm(13))
+    for attr in ('left_margin', 'right_margin'):
+        setattr(s, attr, Mm(15))
+
+    style = doc.styles['Normal']
+    style.font.name = FONT
+    style.font.size = Pt(10)
+    style.paragraph_format.space_after = Mm(0)
+
+    # ---------- header ----------
+    p = para(doc, after=1.0)
+    set_font(p.add_run(NAME), size=21, bold=True, color=INK)
+
+    p = para(doc, after=0.8)
+    set_font(p.add_run(ROLE), size=8.5, bold=True, color=RUST, spacing=1.3)
+
+    p = para(doc, after=1.4)
+    set_font(p.add_run(ROLE2), size=9, color=MUTE)
+
+    p = para(doc, after=4.0)
+    set_font(p.add_run(CONTACT), size=9, color=BODY)
+    bottom_border(p, color=RULE, size=8, space=5)
+
+    # ---------- summary ----------
+    p = para(doc, before=2.0, after=0)
+    set_font(p.add_run(SUMMARY), size=9.2, color=BODY)
+
+    # ---------- experience ----------
+    section_label(doc, 'EXPERIENCE', before=3.4)
+    for i, (date, role, org, place, bullets) in enumerate(EXPERIENCE):
+        if i:
+            p = para(doc, before=2.2, after=0.5)
+        else:
+            p = para(doc, before=1.4, after=0.6)
+        set_font(p.add_run(date), size=8, bold=True, color=RUST, spacing=0.8)
+
+        p = para(doc, after=0.2, keep=True)
+        set_font(p.add_run(role), size=11.2, bold=True, color=INK)
+
+        p = para(doc, after=1.0, keep=True)
+        add_tab_right(p, 180)
+        set_font(p.add_run(org), size=9, color=BODY)
+        if place:
+            set_font(p.add_run('\t' + place), size=8.3, color=MUTE)
+
+        for j, b in enumerate(bullets):
+            p = para(doc, after=0.45)
+            p.paragraph_format.left_indent = Mm(4.0)
+            p.paragraph_format.first_line_indent = Mm(-4.0)
+            set_font(p.add_run('•    ' + b), size=9.2, color=BODY)
+
+    # ---------- training ----------
+    section_label(doc, 'TRAINING', before=3.6)
+    for date, title, where in TRAINING:
+        p = para(doc, before=0.6, after=0.1, keep=True)
+        add_tab_right(p, 180)
+        set_font(p.add_run(title), size=9.8, color=INK)
+        set_font(p.add_run('\t' + date), size=8, bold=True, color=RUST, spacing=0.8)
+        p = para(doc, after=0.2, keep=True)
+        set_font(p.add_run(where), size=8.4, color=MUTE)
+
+    # ---------- skills: two per line via a tab stop, no table ----------
+    section_label(doc, 'CORE SKILLS', before=3.6)
+    half = (len(SKILLS) + 1) // 2
+    for row in range(half):
+        left = SKILLS[row]
+        right = SKILLS[row + half] if row + half < len(SKILLS) else ''
+        p = para(doc, after=0.5)
+        p.paragraph_format.tab_stops.add_tab_stop(Mm(92), WD_TAB_ALIGNMENT.LEFT)
+        set_font(p.add_run('•    ' + left), size=9.3, color=BODY)
+        if right:
+            set_font(p.add_run('\t' + '•    ' + right), size=9.3, color=BODY)
+
+    # ---------- education / languages / interests ----------
+    for head, lines in (EDU, LANGS, INTERESTS):
+        section_label(doc, head, before=3.4)
+        for k, line in enumerate(lines):
+            p = para(doc, after=0.6)
+            set_font(p.add_run(line), size=9.5, color=BODY if k == 0 else MUTE)
+
+    # ---------- footer line ----------
+    p = para(doc, before=4.0, after=0)
+    set_font(p.add_run('Ahmed Lashin  ·  Curriculum Vitae  ·  References available on request'),
+             size=8, color=MUTE)
+
+    doc.core_properties.title = 'Ahmed Lashin — Technical Support Biomedical Engineer — CV'
+    doc.core_properties.author = 'Ahmed Lashin'
+    doc.core_properties.subject = 'Curriculum Vitae'
+
+    doc.save(path)
+    print('saved', path)
+
+
+if __name__ == '__main__':
+    build(os.path.join(BASE, 'Ahmed_Lashin_CV_D_ATS.docx'))
