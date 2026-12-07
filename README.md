@@ -23,6 +23,25 @@ Eight print-ready A4 designs plus a plain, ATS-friendly Word file. Identical con
 Preview PNGs (`*_preview.png`) are rendered from the PDFs at 150 dpi.
 
 
+## Ahmed Lashin — one-page CV
+
+| File | Design |
+|---|---|
+| `Ahmed_Lashin_CV.pdf` | "Navy column" — full-height deep-navy identity column (feathered portrait, contact icons, languages, education, focus areas, platforms, interests) beside a white column with a three-role experience timeline, training timeline and a two-column skills grid |
+| `Ahmed_Lashin_CV_preview.png` | 150 dpi preview |
+
+Rebuild:
+```bash
+python3 build_pdf_cv_ahmed.py
+```
+Source content: `assets/ahmed/source_cv.pdf` (the original three-page CV).
+The portrait is extracted from the embedded image of that PDF and stored as the
+cut-out `assets/ahmed/portrait.png`; the build feathers it into the navy with a
+soft ellipse mask plus a navy scrim, so the white jacket has no visible edge.
+The single page is A4 with selectable text (letter-spaced headings are drawn with
+one text object per string, so copy/paste and ATS parsing keep real words).
+
+
 ## Arabic versions (RTL)
 
 The same eight designs and the Word file exist in Arabic, right-to-left, with the
@@ -51,6 +70,7 @@ python3 build_pdf_cv_extra.py   # Designs C + D
 python3 build_pdf_cv_more.py    # Designs E + F + G + H
 python3 build_pdf_cv_3d.py       # 3D layered cards
 python3 build_pdf_cv_3d_more.py  # 3D: extruded / glass / soft-UI
+python3 build_pdf_cv_ahmed.py    # Ahmed Lashin's one-page CV
 python3 build_cv.py             # Word version
 ```
 Content lives in the data blocks at the top of each build script — edit once there and re-run.
