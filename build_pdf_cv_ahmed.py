@@ -45,7 +45,8 @@ ROLE2 = 'Service · Repair · Technical Support'
 
 CONTACT = [
     ('loc', 'Riyadh, Saudi Arabia'),
-    ('tel', '059 397 8698'),
+    ('tel', '+966 59 397 8698'),
+    ('tel', '+20 107 033 0835'),
     ('mail', 'ahmedlasheenrespicare@gmail.com'),
 ]
 LANGS = [('Arabic', 'Excellent', 5), ('English', 'Excellent', 5)]

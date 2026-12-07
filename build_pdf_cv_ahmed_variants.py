@@ -35,7 +35,8 @@ HM = H / mm
 NAME = 'Ahmed Lashin'
 ROLE = 'Technical Support Biomedical Engineer'
 ROLE2 = 'Service · Repair · Technical Support'
-CONTACT = ['Riyadh, Saudi Arabia', '059 397 8698', 'ahmedlasheenrespicare@gmail.com']
+CONTACT = ['Riyadh, Saudi Arabia', '+966 59 397 8698', '+20 107 033 0835',
+           'ahmedlasheenrespicare@gmail.com']
 LANGS = [('Arabic', 'Excellent', 5), ('English', 'Excellent', 5)]
 FOCUS = ['Sleep medicine & home-care ventilation',
          'Cochlear implants — MED-EL systems',

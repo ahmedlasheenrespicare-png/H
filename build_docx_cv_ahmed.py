@@ -31,7 +31,8 @@ FONT = 'Calibri'
 NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
 ROLE2 = 'Service  ·  Repair  ·  Technical Support'
-CONTACT = 'Riyadh, Saudi Arabia   ·   059 397 8698   ·   ahmedlasheenrespicare@gmail.com'
+CONTACT = ('Riyadh, Saudi Arabia   ·   +966 59 397 8698   ·   +20 107 033 0835   ·   '
+           'ahmedlasheenrespicare@gmail.com')
 
 SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
            'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
