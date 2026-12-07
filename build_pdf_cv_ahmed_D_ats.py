@@ -169,12 +169,17 @@ def build(path):
     # ---------- skills, two per row ----------
     label('CORE SKILLS', gap_before=1.2 * mm)
     half = (len(C.SKILLS) + 1) // 2
+    colw = CW / 2.0
+    ssz = 9.2
+    widest = max(pdfmetrics.stringWidth(sk, 'R', ssz) for sk in C.SKILLS)
+    if widest > colw - 6 * mm:
+        ssz = ssz * (colw - 6 * mm) / widest
     for row in range(half):
-        c.setFont('R', 9.2)
+        c.setFont('R', ssz)
         c.setFillColor(BODY)
         c.drawString(ML, y, '•  ' + C.SKILLS[row])
         if row + half < len(C.SKILLS):
-            c.drawString(ML + 92 * mm, y, '•  ' + C.SKILLS[row + half])
+            c.drawString(ML + colw, y, '•  ' + C.SKILLS[row + half])
         y -= 3.7 * mm
 
     # ---------- education / languages / interests ----------

@@ -74,11 +74,13 @@ TRAINING = [
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting, alarm explanation & fault handling',
-    'Preventive maintenance to manufacturer specs',
+    'Sleep & home-care devices — CPAP, BiPAP, ventilation, O2 concentrators',
     'Patient, nurse & physician device training',
     'Product demonstration & clinical presentation',
+    'Multi-branch field service & territory coverage',
     'Device programming — MED-EL MAESTRO',
     'Warranty handling & spare-parts planning',
+    'Online store — listings, pricing, order fulfilment',
     'Service documentation & technical reporting',
 ]
 
