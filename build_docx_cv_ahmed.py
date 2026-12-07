@@ -32,7 +32,7 @@ NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
 ROLE2 = 'Service  ·  Repair  ·  Technical Support'
 CONTACT = ('Cairo, Egypt   ·   +20 107 033 0835   ·   +966 59 397 8698   ·   '
-           'ahmedlasheenrespicare@gmail.com')
+           'ahmedlasheenrespicare@gmail.com   ·   streammasterstore.com')
 
 SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
            'programming of sleep-medicine, home-care and ICU ventilation plus cochlear-implant '
@@ -41,8 +41,8 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
            'branches.')
 EXPERIENCE = [
     ('2024 — PRESENT', 'Freelance — Digital Products & Web',
-     'Self-employed', 'Egypt', [
-         'Built the website myself and now run it — an online store selling digital products.',
+     'Stream Master Store · Self-employed', 'Egypt', [
+         'Built the Stream Master Store website myself and now run it — an online store selling digital products.',
      ]),
     ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [

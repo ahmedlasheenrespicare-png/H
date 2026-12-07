@@ -58,10 +58,10 @@ SKILLS = [
 
 EXPERIENCE = [
     dict(role='Freelance — Digital Products & Web',
-         org='Self-employed', place='Egypt',
+         org='Stream Master Store · Self-employed', place='Egypt',
          date='2024 — Present',
          bullets=[
-             'Built the website myself and now run it — an online store selling digital products.',
+             'Built the Stream Master Store website myself and now run it — an online store selling digital products.',
          ]),
     dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
@@ -97,7 +97,7 @@ EXPERIENCE = [
 ]
 
 CONTACT = ['Cairo, Egypt', '+20 107 033 0835', '+966 59 397 8698',
-           'ahmedlasheenrespicare@gmail.com']
+           'ahmedlasheenrespicare@gmail.com', 'streammasterstore.com']
 
 M = 15 * mm
 CW = W - 2 * M
@@ -338,9 +338,10 @@ def build_D1(path):
     c.setFont('LatoR', 8.4)
     c.setFillColor(MUTE)
     c.drawString(nx, top - 21.5 * mm, ROLE2)
-    c.setFont('LatoR', 8.6)
+    c.setFont('LatoR', 8.4)
     c.setFillColor(BODY)
-    c.drawString(nx, top - 26.4 * mm, '  ·  '.join(CONTACT))
+    c.drawString(nx, top - 26.4 * mm, '  ·  '.join(CONTACT[:3]))
+    c.drawString(nx, top - 30.8 * mm, '  ·  '.join(CONTACT[3:]))
 
     y = top - ph_h - 2 * MATTE - 4.2 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
@@ -426,7 +427,9 @@ def build_D2(path):
     y = rail_label(y, 'CONTACT')
     y = rail_line(y, CONTACT[0], 8.8)
     y = rail_line(y, CONTACT[1], 8.8)
-    y = rail_line(y, CONTACT[2], 8.2, lead=3.9 * mm)
+    y = rail_line(y, CONTACT[2], 8.4, lead=3.9 * mm)
+    y = rail_line(y, CONTACT[3], 7.8, lead=3.9 * mm)
+    y = rail_line(y, CONTACT[4], 7.8, lead=3.9 * mm)
     y -= 3.4 * mm
 
     y = rail_label(y, 'CORE SKILLS')
@@ -531,13 +534,14 @@ def build_D3(path):
     tracked(c, cx - tw / 2, y, tr, 'LatoBd', 8.2, RUST, 1.3)
 
     y -= 5.4 * mm
-    line = '   ·   '.join(CONTACT)
-    tw = pdfmetrics.stringWidth(line, 'LatoR', 8.9)
-    c.setFont('LatoR', 8.9)
     c.setFillColor(BODY)
-    c.drawString(cx - tw / 2, y, line)
+    for k, chunk in enumerate((CONTACT[:3], CONTACT[3:])):
+        line = '   ·   '.join(chunk)
+        c.setFont('LatoR', 8.8)
+        tw = pdfmetrics.stringWidth(line, 'LatoR', 8.8)
+        c.drawString(cx - tw / 2, y - k * 4.2 * mm, line)
 
-    y -= 3.4 * mm
+    y -= 7.8 * mm
     rule(c, M, y, M + CW, RULE, 0.9)
 
     y -= 4.0 * mm
@@ -605,12 +609,10 @@ def build_D4(path):
     c.setFillColor(MUTE)
     c.drawString(nx, H - 26.2 * mm, ROLE2)
 
-    c.setFont('LatoR', 8.4)
+    c.setFont('LatoR', 8.2)
     c.setFillColor(BODY)
-    yy = H - 16.8 * mm
-    for part in CONTACT:
-        c.drawRightString(M + CW, yy, part)
-        yy -= 4.6 * mm
+    c.drawRightString(M + CW, H - 15.8 * mm, '  ·  '.join(CONTACT[:1]))
+    c.drawRightString(M + CW, H - 30.8 * mm, '  ·  '.join(CONTACT[1:]))
 
     c.setFillColor(RUST)
     c.rect(0, H - BH - 1.0 * mm, W, 1.0 * mm, stroke=0, fill=1)
@@ -687,15 +689,13 @@ def build_D5(path):
     c.setFillColor(Color(1, 1, 1, alpha=0.72))
     c.drawString(nx, H - 31.8 * mm, ROLE2)
 
-    c.setFont('LatoR', 8.5)
+    c.setFont('LatoR', 8.2)
     c.setFillColor(Color(1, 1, 1, alpha=0.82))
-    yy = H - 20.0 * mm
-    for part in CONTACT:
-        c.drawRightString(M + CW, yy, part)
-        yy -= 4.6 * mm
+    c.drawString(nx, H - 37.0 * mm, '  ·  '.join(CONTACT[:3]))
+    c.drawString(nx, H - 41.8 * mm, '  ·  '.join(CONTACT[3:]))
     c.setFont('LatoR', 8.2)
     c.setFillColor(Color(1, 1, 1, alpha=0.58))
-    c.drawRightString(M + CW, yy, 'Arabic — Excellent  ·  English — Excellent')
+    c.drawRightString(M + CW, H - 31.4 * mm, 'Arabic — Excellent  ·  English — Excellent')
 
     # ---- body with a date gutter
     GUT = 27 * mm
