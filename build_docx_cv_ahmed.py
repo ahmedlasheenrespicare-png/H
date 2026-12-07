@@ -41,19 +41,12 @@ SUMMARY = ('Biomedical engineer with more than a decade in technical support, se
 EXPERIENCE = [
     ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh, Saudi Arabia', [
-         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through '
-         'the separate parts, how they assemble, and how to keep the device in use and in storage.',
-         "Diagnose returned processors, replace the failed part and settle warranty status per "
-         "device — charged or covered per the manufacturer's record.",
-         "Collect failed parts from all patients, file the manufacturer's service sheet for each, "
-         'and return repaired units to our exchange pool.',
+         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the separate parts, how they assemble, and how to keep the device in use and in storage.',
+         "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
+         "Collect failed parts from all patients and file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         'Set spare-device and parts stock so patients are covered during the manufacturer repair '
-         'cycle, which can take up to three months.',
-         'Run the Riyadh head-office branch: branches call in for troubleshooting, route service '
-         'sheets through this office to the manufacturer and receive repaired units back.',
-         'Order and distribute accessories, spare parts and exchange units across all branches, '
-         "forecasting from each branch's sales and new implant surgeries.",
+         'Run the Riyadh head office: the Jeddah, Abha, Khobar and Buraidah branches call in for troubleshooting and send their service sheets through this office to the manufacturer.',
+         "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Sleep medicine & home-care ventilation', 'Resmed & Philips devices', [
