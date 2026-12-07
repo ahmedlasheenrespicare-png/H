@@ -101,7 +101,7 @@ def build(path):
     c.drawString(ML, y, C.ROLE2)
     y -= 5.0 * mm
 
-    c.setFont('R', 8.2)
+    c.setFont('R', 8.0)
     c.setFillColor(BODY)
     c.drawString(ML, y, C.CONTACT)
     y -= 4.6 * mm
@@ -114,7 +114,7 @@ def build(path):
     line(C.SUMMARY, size=7.8, lead=3.5 * mm, after=0.0 * mm)
 
     # ---------- experience ----------
-    label('EXPERIENCE', gap_before=1.6 * mm)
+    label('EXPERIENCE', gap_before=1.3 * mm)
     for i, (date, role, org, place, bullets) in enumerate(C.EXPERIENCE):
         if i:
             y -= 1.2 * mm
@@ -152,7 +152,7 @@ def build(path):
             y -= len(lines) * 3.45 * mm + 0.3 * mm
 
     # ---------- training ----------
-    label('TRAINING', gap_before=1.5 * mm)
+    label('TRAINING', gap_before=1.2 * mm)
     for date, title, where in C.TRAINING:
         c.setFont('R', 9.8)
         c.setFillColor(INK)
@@ -164,10 +164,10 @@ def build(path):
         c.setFont('R', 8.4)
         c.setFillColor(MUTE)
         c.drawString(ML, y, where)
-        y -= 4.0 * mm
+        y -= 3.7 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=1.4 * mm)
+    label('CORE SKILLS', gap_before=1.2 * mm)
     half = (len(C.SKILLS) + 1) // 2
     for row in range(half):
         c.setFont('R', 9.2)
@@ -175,16 +175,16 @@ def build(path):
         c.drawString(ML, y, '•  ' + C.SKILLS[row])
         if row + half < len(C.SKILLS):
             c.drawString(ML + 92 * mm, y, '•  ' + C.SKILLS[row + half])
-        y -= 3.9 * mm
+        y -= 3.7 * mm
 
     # ---------- education / languages / interests ----------
-    for head, lines in (C.EDU, C.LANGS, C.MILITARY, C.INTERESTS):
-        label(head, gap_before=1.1 * mm)
+    for head, lines in (C.EDU, C.LANGS, C.REGISTRATION, C.MILITARY, C.INTERESTS):
+        label(head, gap_before=0.9 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.2 if k == 0 else 8.6)
             c.setFillColor(BODY if k == 0 else MUTE)
             c.drawString(ML, y, ln)
-            y -= 3.2 * mm
+            y -= 3.0 * mm
 
     # ---------- footer ----------
     y -= 1.0 * mm
