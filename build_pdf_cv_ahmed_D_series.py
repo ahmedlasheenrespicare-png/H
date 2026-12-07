@@ -52,11 +52,13 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting, alarm explanation & fault handling',
-    'Preventive maintenance to manufacturer specs',
+    'Sleep & home-care devices — CPAP, BiPAP, ventilation, O2 concentrators',
     'Patient, nurse & physician device training',
     'Product demonstration & clinical presentation',
+    'Multi-branch field service & territory coverage',
     'Device programming — MED-EL MAESTRO',
     'Warranty handling & spare-parts planning',
+    'Online store — listings, pricing, order fulfilment',
     'Service documentation & technical reporting',
 ]
 
@@ -298,10 +300,16 @@ def finish(c, y, path, title, x=None):
 
 
 def skills_two_col(c, x, y, width, size=8.6, lead=4.1 * mm, gapx=None):
-    if size < 8.4:
-        lead = 4.1 * mm
     half = (len(SKILLS) + 1) // 2
     colw = width / 2.0
+    # keep the longest column readable: shrink only if a line would overrun the gutter
+    widest = max(pdfmetrics.stringWidth(sk, 'LatoR', size) for sk in SKILLS)
+    avail = colw - 6.4 * mm
+    if widest > avail:
+        size = size * avail / widest
+        lead = 3.5 * mm
+    else:
+        lead = min(lead, 3.5 * mm) if size < 8.6 else lead
     for r in range(half):
         c.setFont('LatoR', size)
         c.setFillColor(BODY)
@@ -760,10 +768,10 @@ def build_D5(path):
         c.drawRightString(x + wid, y, where)
         y -= 5.0 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.6 * mm)
-    y = skills_two_col(c, M, y, CW, size=8.3, lead=4.0 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.2 * mm)
+    y = skills_two_col(c, M, y, CW, size=8.2, lead=3.4 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=1.4 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=1.2 * mm)
     tracked(c, M, y, EDU[3], 'LatoBd', 7.5, RUST, 1.0)
     c.setFont('LatoR', 9.3)
     c.setFillColor(INK)
