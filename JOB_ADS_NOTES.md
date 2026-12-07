@@ -53,3 +53,28 @@
 - [ ] عدد الأجهزة/المرضى التقريبي اللي كان مسؤول عنهم في عطيه (لو رقم حقيقي، بيبقى أقوى بند)
 - [ ] مبيعات المتجر: عدد طلبات/شهر (لو رقم، بيتحول لبند إنجاز)
 - [ ] الشهور الدقيقة لفترة الأكسجين (حالياً 2019 — 2020)
+
+---
+
+## 2) Patient Care Specialist — Axios (نفس الوظيفة، إعلان أوسع)
+
+**التاريخ:** 2026-11-27 · **الـ fit:** ~72%
+
+**الجديد في الإعلان (مش كان في الأول):** KPIs · Quality assurance / Patient Safety Data · collaborate with internal divisions · digital platforms · data monitoring · logistics/supply chain · customer service management (صريحة في المؤهلات)
+
+**اللي اتضاف فعلاً (v17)**
+
+| المكان | التعديل |
+|---|---|
+| الملخص | "field coverage **plus branch logistics** across five branches" + "**Trains new staff**, patients and clinicians" |
+| مهارة | جديد: **Training new engineers, patients and clinicians on the device range** |
+| مهارة | Multi-branch field service → **+ branch logistics** |
+| مهارة | Complaint & fault reporting → **with the device record** (أقرب لـ QA/Patient Safety Data) |
+| عطيه — بند جديد | **Trained new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling** |
+| عطيه | "Ran the Riyadh head office…" → **"Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting…"** |
+| Egycare | إبلاغ الأعطال والشكاوى **with the device record** |
+
+**اللي مينفعش يتكتب (لسه)**
+- KPIs / performance dashboards (مفيش أرقام موثّقة)
+- Pharmacovigilance كخبرة · Axios PMS · NGO
+- إدارة فريق (الفريق اللي درّبته: موظفين جدد + دكاترة + تمريض — مش subordinates بتقرير إداري)

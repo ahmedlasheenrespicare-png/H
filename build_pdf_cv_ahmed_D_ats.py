@@ -111,10 +111,10 @@ def build(path):
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=8.0, lead=3.6 * mm, after=0.2 * mm)
+    line(C.SUMMARY, size=7.9, lead=3.5 * mm, after=0.2 * mm)
 
     # ---------- experience ----------
-    label('EXPERIENCE', gap_before=1.8 * mm)
+    label('EXPERIENCE', gap_before=1.5 * mm)
     for i, (date, role, org, place, bullets) in enumerate(C.EXPERIENCE):
         if i:
             y -= 1.2 * mm
@@ -189,7 +189,7 @@ def build(path):
             c.setFont('R', 9.4 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)
             c.drawString(ML, y, ln)
-            y -= 3.0 * mm
+            y -= 2.6 * mm
 
     # ---------- footer ----------
     y -= 2.2 * mm
