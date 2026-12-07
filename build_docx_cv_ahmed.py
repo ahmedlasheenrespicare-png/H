@@ -31,7 +31,7 @@ FONT = 'Calibri'
 NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
 ROLE2 = 'Service  ·  Repair  ·  Technical Support'
-CONTACT = ('Riyadh, Saudi Arabia   ·   +966 59 397 8698   ·   +20 107 033 0835   ·   '
+CONTACT = ('Cairo, Egypt   ·   +20 107 033 0835   ·   +966 59 397 8698   ·   '
            'ahmedlasheenrespicare@gmail.com')
 
 SUMMARY = ('Biomedical engineer with 10+ years in medical device service — installation, repair and '
@@ -40,14 +40,18 @@ SUMMARY = ('Biomedical engineer with 10+ years in medical device service — ins
            'physicians, and coordinates warranty, spare parts and service flow across five '
            'branches.')
 EXPERIENCE = [
-    ('2020 — PRESENT', 'Senior Engineer — Service & Repair',
+    ('2024 — PRESENT', 'Remote Technical Support',
+     'Attieh Medico · MED-EL agency (remote)', 'Egypt', [
+         'Continued with Attieh Medico remotely from Egypt: technical support for their products and day-to-day follow-up with the branches.',
+         'Built and now run the company website.',
+     ]),
+    ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
          'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep spare devices and parts in stock so patients are covered while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         'Run the Riyadh head office: the Jeddah, Abha, Khobar and Buraidah branches call in for troubleshooting and send their service sheets through this office to the manufacturer.',
-         "Order and distribute accessories, spare parts and exchange units for all five branches, forecasting from each branch's sales and new implant surgeries.",
+         'Ran the Riyadh head office for the Jeddah, Abha, Khobar and Buraidah branches — troubleshooting, service sheets to the manufacturer, and accessories and spare parts for all five branches.',
      ]),
     ('2019 — 2020', 'Self-employed — Home Oxygen Rental',
      'Own business', 'Cairo, Egypt', [
@@ -58,8 +62,7 @@ EXPERIENCE = [
      'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
          "Installed and commissioned CPAP, BiPAP and home-care ventilation in patients' homes, hospital wards and intensive care, plus portable oxygen units — then trained patients, nurses and physicians on set-up, what each alarm means and how to respond.",
          "Presented the company's sleep and critical-care ventilation range to doctors at in-service workshops and hospital visits.",
-         'Supported stepping patients down from ICU to a standard room once stable on our ventilator, freeing critical-care beds.',
-         'Covered the Alexandria branch for a six-month assignment.',
+         'Supported stepping patients down from ICU to a standard room once stable, freeing critical-care beds; also covered the Alexandria branch for six months.',
      ]),
     ('2013 — 2015', 'Technical Support Engineer',
      'Egycare · Resmed agency', 'Nasr City, Cairo', [
