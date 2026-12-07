@@ -69,7 +69,7 @@ def build(path):
         c.setStrokeColor(HAIR)
         c.setLineWidth(0.5)
         c.line(ML, y - 1.8 * mm, ML + CW, y - 1.8 * mm)
-        y -= 5.4 * mm
+        y -= 4.8 * mm
 
     def line(text, font='R', size=9.2, color=BODY, lead=4.35 * mm, after=0.0):
         nonlocal y
@@ -111,10 +111,10 @@ def build(path):
     y -= 3.0 * mm
 
     # ---------- summary ----------
-    line(C.SUMMARY, size=8.2, lead=3.7 * mm, after=0.4 * mm)
+    line(C.SUMMARY, size=8.0, lead=3.6 * mm, after=0.2 * mm)
 
     # ---------- experience ----------
-    label('EXPERIENCE', gap_before=2.2 * mm)
+    label('EXPERIENCE', gap_before=1.8 * mm)
     for i, (date, role, org, place, bullets) in enumerate(C.EXPERIENCE):
         if i:
             y -= 1.2 * mm
@@ -152,7 +152,7 @@ def build(path):
             y -= len(lines) * 3.45 * mm + 0.3 * mm
 
     # ---------- training ----------
-    label('TRAINING', gap_before=2.0 * mm)
+    label('TRAINING', gap_before=1.6 * mm)
     for date, title, where in C.TRAINING:
         c.setFont('R', 10.0)
         c.setFillColor(INK)
@@ -160,14 +160,14 @@ def build(path):
         c.setFont('B', 8)
         c.setFillColor(RUST)
         c.drawRightString(ML + CW, y, date)
-        y -= 4.1 * mm
+        y -= 3.9 * mm
         c.setFont('R', 8.4)
         c.setFillColor(MUTE)
         c.drawString(ML, y, where)
         y -= 4.3 * mm
 
     # ---------- skills, two per row ----------
-    label('CORE SKILLS', gap_before=1.9 * mm)
+    label('CORE SKILLS', gap_before=1.5 * mm)
     half = (len(C.SKILLS) + 1) // 2
     colw = CW / 2.0
     ssz = 9.4
@@ -184,12 +184,12 @@ def build(path):
 
     # ---------- education / languages / interests ----------
     for head, lines in (C.EDU, C.LANGS, C.REGISTRATION, C.MILITARY, C.INTERESTS):
-        label(head, gap_before=1.6 * mm)
+        label(head, gap_before=1.2 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.4 if k == 0 else 8.8)
             c.setFillColor(BODY if k == 0 else MUTE)
             c.drawString(ML, y, ln)
-            y -= 3.3 * mm
+            y -= 3.0 * mm
 
     # ---------- footer ----------
     y -= 2.2 * mm
