@@ -38,12 +38,12 @@ SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device 
 EXPERIENCE = [
     ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
-         'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
+         'Hand over MED-EL sound processors after cochlear implantation to hundreds of patients across five branches — coaching each one through the parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
          "Trained five new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
-         "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
+         "Ran branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — daily contact with all five to cover their needs, device and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
      'Respicare · Resmed & Philips devices', 'Sheraton, Cairo', [
@@ -59,7 +59,7 @@ EXPERIENCE = [
     ('2019 — 2020  ·  2024 — PRESENT', 'Freelance & Self-employment',
      'Own business', 'Egypt', [
          'Stream Master Store — built and now run the website of my own online store, selling digital products.',
-         'Buy the stock, set the prices, write the listings and handle orders and customer support.',
+         'Handle 450 orders a month — buying the stock, setting the prices, writing the listings and running customer support.',
          'Separately, after leaving Respicare, bought home oxygen concentrators and rented them to patients with chronic low blood oxygen — delivery, set-up and user training, with units serviced and faulty ones swapped.',
      ]),
 ]
