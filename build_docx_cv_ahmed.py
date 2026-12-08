@@ -65,9 +65,9 @@ EXPERIENCE = [
 ]
 
 TRAINING = [
+    ('OCT 2023', 'MED-EL Technical Online Training', 'Remote'),
     ('JUNE 2022', 'MED-EL Technical Training', 'MED-EL Middle East · Dubai, UAE'),
     ('JAN 2021', 'CI Audiology Workshop', 'Mövenpick Hotel · Jeddah'),
-    ('OCT 2023', 'MED-EL Technical Online Training', 'Remote'),
 ]
 
 SKILLS = [
@@ -89,7 +89,7 @@ LANGS = ('LANGUAGES', ['Arabic — Excellent   ·   English — Excellent'])
 MILITARY = ('MILITARY SERVICE', ['Egyptian Armed Forces — one year of service, completed'])
 REGISTRATION = ('REGISTRATION', ['Egyptian Engineers Syndicate — member   ·   '
                                  'Saudi Council of Engineers — member while in Riyadh'])
-INTERESTS = ('INTERESTS', ['Football  ·  Travelling  ·  Driving licence'])
+DEVICES = ('DEVICES WORKED ON', ['MED-EL (RONDO, RONDO 2, SONNET, OPUS 2)  ·  ResMed  ·  Philips  ·  CPAP, BiPAP, ICU ventilation  ·  oxygen concentrators'])
 
 
 # ---------------- helpers ----------------
@@ -237,7 +237,7 @@ def build(path):
             set_font(p.add_run('\t' + '•    ' + right), size=9.3, color=BODY)
 
     # ---------- education / languages / interests ----------
-    for head, lines in (EDU, LANGS, MILITARY, INTERESTS):
+    for head, lines in (EDU, LANGS, DEVICES, REGISTRATION, MILITARY):
         section_label(doc, head, before=3.4)
         for k, line in enumerate(lines):
             p = para(doc, after=0.6)

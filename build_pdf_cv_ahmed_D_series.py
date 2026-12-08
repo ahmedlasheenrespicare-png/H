@@ -102,6 +102,9 @@ EXPERIENCE = [
 CONTACT = ['Cairo, Egypt', '+20 107 033 0835', '+966 59 397 8698',
            'ahmedlasheenrespicare@gmail.com']
 
+LICENCE = 'Driving licence'
+DEVICES_LINE = ('MED-EL (RONDO, RONDO 2, SONNET, OPUS 2)  ·  ResMed  ·  Philips  ·  CPAP, BiPAP, ICU ventilation  ·  oxygen concentrators')
+
 M = 15 * mm
 CW = W - 2 * M
 BOTTOM_LIMIT = 283 * mm
@@ -350,7 +353,7 @@ def build_D1(path):
     c.setFont('LatoR', 8.4)
     c.setFillColor(BODY)
     c.drawString(nx, top - 26.4 * mm, LOC_LINE)
-    c.drawString(nx, top - 30.8 * mm, '  ·  '.join(CONTACT[:3]))
+    c.drawString(nx, top - 30.8 * mm, CONTACT[1] + '  ·  ' + CONTACT[2] + '  ·  ' + LICENCE)
     c.drawString(nx, top - 35.2 * mm, CONTACT[3])
 
     y = top - ph_h - 2 * MATTE - 4.2 * mm
@@ -365,7 +368,7 @@ def build_D1(path):
             y -= 0.3 * mm
         y = role_head(c, M, y, CW, job, role=10.2, after_date=3.5 * mm, after_role=3.4 * mm,
                       after_org=3.1 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=7.9, lead=3.4 * mm, gap=0.15 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.8, lead=3.35 * mm, gap=0.15 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=1.6 * mm)
     for title, where, when in TRAINING:
@@ -379,10 +382,10 @@ def build_D1(path):
         c.drawString(M, y, where)
         y -= 3.6 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.5 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.2 * mm)
     y = skills_two_col(c, M, y, CW, size=8.3, lead=3.8 * mm)
 
-    y = sect(c, M, y, 'EDUCATION', CW, before=1.8 * mm)
+    y = sect(c, M, y, 'EDUCATION', CW, before=1.4 * mm)
     c.setFont('LatoR', 9.6)
     c.setFillColor(INK)
     c.drawString(M, y, "%s — %s" % (EDU[0], EDU[3]))
@@ -392,10 +395,14 @@ def build_D1(path):
     c.drawString(M, y, '%s, %s' % (EDU[1], EDU[2]))
     y -= 3.6 * mm
 
-    y = sect(c, M, y, 'LANGUAGES  ·  REGISTRATION', CW, before=2.0 * mm)
+    y = sect(c, M, y, 'LANGUAGES  ·  DEVICES', CW, before=1.6 * mm)
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
+    y -= 3.7 * mm
+    c.setFont('LatoR', 7.4)
+    c.drawString(M, y, DEVICES_LINE)
+    c.setFont('LatoR', 8.8)
     y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
     y -= 3.7 * mm
@@ -443,6 +450,7 @@ def build_D2(path):
     y = rail_line(y, CONTACT[1], 8.6)
     y = rail_line(y, CONTACT[2], 8.4, lead=3.9 * mm)
     y = rail_line(y, CONTACT[3], 7.6, lead=3.9 * mm)
+    y = rail_line(y, LICENCE, 7.6, lead=3.9 * mm)
     y -= 3.4 * mm
 
     y = rail_label(y, 'CORE SKILLS')
@@ -463,9 +471,11 @@ def build_D2(path):
         y -= 4.6 * mm
     y -= 2.4 * mm
 
-    y = rail_label(y, 'INTERESTS')
-    y = rail_line(y, '  ·  '.join(INTERESTS), 8.2, lead=3.9 * mm)
-    y -= 2.4 * mm
+    y = rail_label(y, 'DEVICES')
+    y = rail_line(y, 'MED-EL (RONDO, SONNET, OPUS 2)  ·  ResMed  ·  Philips', 7.8, lead=3.6 * mm)
+    y = rail_line(y, 'CPAP, BiPAP and home ventilation  ·  ICU ventilators', 7.8, lead=3.6 * mm)
+    y = rail_line(y, 'Oxygen concentrators', 7.8, lead=3.6 * mm)
+    y -= 2.0 * mm
 
     y = rail_label(y, 'REGISTRATION')
     y = rail_line(y, 'Egyptian Engineers Syndicate', 7.8, lead=3.6 * mm)
@@ -552,7 +562,7 @@ def build_D3(path):
     c.setFillColor(BODY)
     for k, txt, sz in ((0, ROLE2, 8.5),
                        (1, LOC_LINE, 8.6),
-                       (2, '   ·   '.join(CONTACT[:3]), 8.8)):
+                       (2, CONTACT[1] + '   ·   ' + CONTACT[2] + '   ·   ' + LICENCE, 8.6)):
         c.setFont('LatoR', sz)
         tw = pdfmetrics.stringWidth(txt, 'LatoR', sz)
         c.drawString(cx - tw / 2, y - k * 4.2 * mm, txt)
@@ -568,7 +578,7 @@ def build_D3(path):
         if i:
             y -= 0.3 * mm
         y = role_head(c, M, y, CW, job, role=9.7, after_date=2.8 * mm, after_role=2.7 * mm, after_org=2.7 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=7.7, lead=3.3 * mm, gap=0.15 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.6, lead=3.25 * mm, gap=0.1 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=1.5 * mm)
     for title, where, when in TRAINING:
@@ -582,7 +592,7 @@ def build_D3(path):
         c.drawString(M, y, where)
         y -= 3.9 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.3 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.0 * mm)
     y = skills_two_col(c, M, y, CW, size=8.2, lead=3.7 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=2.1 * mm)
@@ -591,10 +601,14 @@ def build_D3(path):
     c.drawString(M, y, "%s — %s   ·   %s, %s" % (EDU[0], EDU[3], EDU[1], EDU[2]))
     y -= 4.4 * mm
 
-    y = sect(c, M, y, 'LANGUAGES  ·  REGISTRATION', CW, before=1.8 * mm)
+    y = sect(c, M, y, 'LANGUAGES  ·  DEVICES', CW, before=1.8 * mm)
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
+    y -= 3.7 * mm
+    c.setFont('LatoR', 7.4)
+    c.drawString(M, y, DEVICES_LINE)
+    c.setFont('LatoR', 8.8)
     y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
     y -= 3.7 * mm
@@ -632,7 +646,7 @@ def build_D4(path):
     c.setFont('LatoR', 8.2)
     c.setFillColor(BODY)
     c.drawRightString(M + CW, H - 15.8 * mm, '  ·  '.join(CONTACT[:1]))
-    c.drawRightString(M + CW, H - 26.2 * mm, LOC_LINE)
+    c.drawRightString(M + CW, H - 26.2 * mm, 'Driving licence')
     c.drawRightString(M + CW, H - 30.8 * mm, '  ·  '.join(CONTACT[1:3]))
 
     c.setFillColor(RUST)
@@ -647,7 +661,7 @@ def build_D4(path):
             y -= 1.4 * mm
         y = role_head(c, M, y, CW, job, role=10.1, after_date=3.4 * mm, after_role=3.3 * mm,
                       after_org=2.9 * mm)
-        y = bullet_list(c, M, y, CW, job['bullets'], size=8.1, lead=3.55 * mm, gap=0.3 * mm)
+        y = bullet_list(c, M, y, CW, job['bullets'], size=7.9, lead=3.45 * mm, gap=0.2 * mm)
 
     y = sect(c, M, y, 'TRAINING', CW, before=2.0 * mm)
     for title, where, when in TRAINING:
@@ -661,7 +675,7 @@ def build_D4(path):
         c.drawString(M, y, where)
         y -= 4.2 * mm
 
-    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.8 * mm)
+    y = sect(c, M, y, 'CORE SKILLS', CW, before=1.4 * mm)
     y = skills_two_col(c, M, y, CW, size=8.3, lead=3.8 * mm)
 
     y = sect(c, M, y, 'EDUCATION', CW, before=1.7 * mm)
@@ -674,10 +688,14 @@ def build_D4(path):
     c.drawString(M, y, '%s, %s' % (EDU[1], EDU[2]))
     y -= 4.0 * mm
 
-    y = sect(c, M, y, 'LANGUAGES  ·  REGISTRATION', CW, before=1.9 * mm)
+    y = sect(c, M, y, 'LANGUAGES  ·  DEVICES', CW, before=1.5 * mm)
     c.setFont('LatoR', 8.8)
     c.setFillColor(BODY)
     c.drawString(M, y, LANG_LINE)
+    y -= 3.7 * mm
+    c.setFont('LatoR', 7.4)
+    c.drawString(M, y, DEVICES_LINE)
+    c.setFont('LatoR', 8.8)
     y -= 3.7 * mm
     c.drawString(M, y, REG_LINE)
     y -= 3.7 * mm
@@ -717,7 +735,7 @@ def build_D5(path):
     c.setFont('LatoR', 8.2)
     c.setFillColor(Color(1, 1, 1, alpha=0.82))
     c.drawString(nx, H - 36.6 * mm, LOC_LINE)
-    c.drawString(nx, H - 41.4 * mm, '  ·  '.join(CONTACT[:3]))
+    c.drawString(nx, H - 41.4 * mm, CONTACT[1] + '  ·  ' + CONTACT[2] + '  ·  ' + LICENCE)
     c.setFont('LatoR', 8.2)
     c.setFillColor(Color(1, 1, 1, alpha=0.58))
     c.drawRightString(M + CW, H - 31.4 * mm, 'Arabic — Excellent  ·  English — Excellent')
@@ -785,10 +803,10 @@ def build_D5(path):
     c.drawString(M, y, MIL_LINE)
     y -= 3.8 * mm
 
-    y = sect(c, M, y, 'INTERESTS', CW, before=1.8 * mm)
-    c.setFont('LatoR', 8.8)
+    y = sect(c, M, y, 'DEVICES WORKED ON', CW, before=1.8 * mm)
+    c.setFont('LatoR', 8.4)
     c.setFillColor(BODY)
-    c.drawString(M, y, '  ·  '.join(INTERESTS))
+    c.drawString(M, y, DEVICES_LINE)
     finish(c, y, path, 'D5')
 
 
