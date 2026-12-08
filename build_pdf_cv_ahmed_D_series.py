@@ -67,12 +67,12 @@ EXPERIENCE = [
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
          date='2020 — 2024',
          bullets=[
-             'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
+             'Hand over MED-EL sound processors after cochlear implantation to hundreds of patients across five branches — coaching each one through the parts, how they assemble, and how to keep the device in use and in storage.',
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
              "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
              "Trained five new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
-             "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
+             "Ran branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — daily contact with all five to cover their needs, device and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
          ]),
     dict(role='Technical Support Engineer',
          org='Respicare · Resmed & Philips devices', place='Sheraton, Cairo',
@@ -94,7 +94,7 @@ EXPERIENCE = [
          date='2019 — 2020  ·  2024 — Present',
          bullets=[
              'Stream Master Store — built and now run the website of my own online store, selling digital products.',
-             'Buy the stock, set the prices, write the listings and handle orders and customer support.',
+             'Handle 450 orders a month — buying the stock, setting the prices, writing the listings and running customer support.',
              'Separately, after leaving Respicare, bought home oxygen concentrators and rented them to patients with chronic low blood oxygen — delivery, set-up and user training, with units serviced and faulty ones swapped.',
          ]),
 ]
@@ -497,8 +497,8 @@ def build_D2(path):
         if i:
             y -= 1.2 * mm
         y = role_head(c, x, y, wid, job, role=10.4, org=8.6, place=7.9,
-                      after_date=3.4 * mm, after_role=3.3 * mm, after_org=3.0 * mm)
-        y = bullet_list(c, x, y, wid, job['bullets'], size=8.0, lead=3.55 * mm, gap=0.2 * mm)
+                      after_date=3.4 * mm, after_role=3.3 * mm, after_org=2.8 * mm)
+        y = bullet_list(c, x, y, wid, job['bullets'], size=7.9, lead=3.5 * mm, gap=0.15 * mm)
 
     y = sect(c, x, y, 'TRAINING', wid, before=3.0 * mm)
     for title, where, when in TRAINING:
