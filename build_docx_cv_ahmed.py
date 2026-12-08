@@ -36,13 +36,13 @@ CONTACT = ('Egypt & Saudi Arabia  ·  Saudi iqama — transferable  ·  '
 
 SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage plus branch logistics across five branches. Trains new staff, patients and clinicians; now seeking patient support and medical device sales roles.')
 EXPERIENCE = [
-    ('2020 — 2024', 'Technical Support Engineer',
+    ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [
          'Hand over MED-EL sound processors after cochlear implantation — coach each patient through the parts, how they assemble, and how to keep the device in use and in storage.',
          "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
          "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
          "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-         "Trained new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
+         "Trained five new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
          "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
      ]),
     ('2015 — 2019', 'Technical Support Engineer',
