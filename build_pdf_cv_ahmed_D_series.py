@@ -63,7 +63,7 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
-    dict(role='Technical Support Engineer',
+    dict(role='Senior Engineer — Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
          date='2020 — 2024',
          bullets=[
@@ -71,7 +71,7 @@ EXPERIENCE = [
              "Diagnose returned RONDO, RONDO 2, RONDO 3, SONNET, SONNET 2 and OPUS 2 processors, replace the failed part and settle warranty status per device — charged or covered per the manufacturer's record.",
              "Collect failed parts from all patients, file the manufacturer's service sheet for each, and keep loan devices and parts in stock so no patient goes without a working processor while repairs run (up to three months).",
              "Load the fitting/programming file onto new and repaired processors using MED-EL's MAESTRO fitting software.",
-             "Trained new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
+             "Trained five new engineers on the MED-EL processor range — fitting software, repair workflow and warranty handling.",
              "Handled branch logistics for the Riyadh head office and the Jeddah, Abha, Khobar and Buraidah branches — device, accessory and spare-part distribution, order taking, and demand forecasting from each branch's sales and implant surgery volumes.",
          ]),
     dict(role='Technical Support Engineer',
