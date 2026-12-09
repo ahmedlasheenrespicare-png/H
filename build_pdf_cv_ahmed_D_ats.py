@@ -103,7 +103,7 @@ def build(path):
 
     c.setFont('R', 8.0)
     c.setFillColor(BODY)
-    c.drawString(ML, y, C.CONTACT)
+    c.drawString(ML, y, C.CONTACT + '  ·  Driving licence')
     y -= 5.2 * mm
     c.setStrokeColor(RULE)
     c.setLineWidth(0.8)
@@ -183,7 +183,7 @@ def build(path):
         y -= 3.9 * mm
 
     # ---------- education / languages / interests ----------
-    for head, lines in (C.EDU, C.LANGS, C.REGISTRATION, C.MILITARY, C.INTERESTS):
+    for head, lines in (C.EDU, C.LANGS, C.DEVICES, C.REGISTRATION, C.MILITARY):
         label(head, gap_before=1.2 * mm)
         for k, ln in enumerate(lines):
             c.setFont('R', 9.4 if k == 0 else 8.8)
