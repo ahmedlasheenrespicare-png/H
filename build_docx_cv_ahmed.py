@@ -30,11 +30,11 @@ FONT = 'Calibri'
 # ---------------- content ----------------
 NAME = 'Ahmed Lashin'
 ROLE = 'TECHNICAL SUPPORT BIOMEDICAL ENGINEER'
-ROLE2 = 'Patient Support  ·  Device Education  ·  Technical Sales'
+ROLE2 = 'Patient Support & Medical Device Sales'
 CONTACT = ('Egypt & Saudi Arabia  ·  Saudi iqama — transferable  ·  '
            '+20 107 033 0835  ·  +966 59 397 8698  ·  ahmedlasheenrespicare@gmail.com')
 
-SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage plus branch logistics across five branches. Trains new staff, patients and clinicians; now seeking patient support and medical device sales roles.')
+SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — cochlear-implant enrolment and education, warranty/repair case handling, and multi-branch field service across five branches. Trains staff, patients and clinicians; seeking patient support and medical device sales roles.')
 EXPERIENCE = [
     ('2020 — 2024', 'Senior Engineer — Service & Repair',
      'Attieh Medico · MED-EL agency', 'Riyadh head office', [

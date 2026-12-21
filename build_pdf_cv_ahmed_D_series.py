@@ -28,7 +28,7 @@ from build_pdf_cv_ahmed_variants import (
     EDU, LANGS, INTERESTS, FOCUS, DEVICES,
 )
 
-ROLE2 = 'Patient Support  ·  Device Education  ·  Technical Sales'
+ROLE2 = 'Patient Support & Medical Device Sales'
 
 LANG_LINE = 'Arabic — Excellent   ·   English — Excellent'
 REG_LINE = ('Egyptian Engineers Syndicate — member   ·   '
@@ -48,7 +48,7 @@ PAPER = HexColor('#FFFFFF')
 CREAM = HexColor('#F2F1EC')
 
 # ---------------- content: enriched with the hands-on work ----------------
-SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — patient enrolment and education after cochlear implantation, case documentation through the warranty and repair cycle, and field coverage plus branch logistics across five branches. Trains new staff, patients and clinicians; now seeking patient support and medical device sales roles.')
+SUMMARY = ('Biomedical engineer with 10+ years in patient-facing medical device work — cochlear-implant enrolment and education, warranty/repair case handling, and multi-branch field service across five branches. Trains staff, patients and clinicians; seeking patient support and medical device sales roles.')
 SKILLS = [
     'Installation & commissioning — home, ward, ICU',
     'Troubleshooting, alarm explanation & fault handling',
