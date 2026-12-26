@@ -63,7 +63,7 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
-    dict(role='Senior Engineer — Service & Repair',
+    dict(role='Senior Engineer — Medical Electrical Equipment Service & Repair',
          org='Attieh Medico · MED-EL agency', place='Riyadh head office',
          date='2020 — 2024',
          bullets=[
